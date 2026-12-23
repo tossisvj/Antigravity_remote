@@ -1804,11 +1804,23 @@
         return t.charAt(0) === '@' ? t : '@' + t;
       }
 
+      function normalizeCardCategory(rawCat) {
+        var c = String(rawCat || '').trim();
+        if (CARD_CATEGORIES.indexOf(c) !== -1) return c;
+        if (/场景|环境|背景|空镜|外景|内景|scene|env|location/i.test(c)) return '场景';
+        if (/道具|物品|物件|器物|配饰|武器|prop|item|object/i.test(c)) return '道具';
+        return '角色';
+      }
+
+      function normalizePathKey(p) {
+        return String(p || '').trim().replace(/\\/g, '/').replace(/^\.\//, '');
+      }
+
       function normalizeCharacter(raw) {
         if (!raw || typeof raw !== 'object') return null;
         var tag = normalizeTag(raw.tag);
         if (!tag) return null;
-        var cat = CARD_CATEGORIES.indexOf(raw.category) !== -1 ? raw.category : '角色';
+        var cat = normalizeCardCategory(raw.category);
         return {
           _uid: String(raw._uid || uid('c')),
           tag: tag.slice(0, 32),
@@ -1945,7 +1957,7 @@
           },
           characters: ep.characters.map(function (c) {
             return {
-              tag: c.tag, category: c.category || '角色',
+              tag: c.tag, category: normalizeCardCategory(c.category),
               appearance: c.appearance, signature: c.signature, outfit: c.outfit,
               refPath: c.refPath, refPrompt: c.refPrompt || '', note: c.note
             };
@@ -2466,15 +2478,28 @@
       /* ====== Asset Auto Sync ====== */
       function syncAssetsFromData() {
         var ep = activeEp();
+        if (!Array.isArray(ep.assets)) ep.assets = [];
+        if (!Array.isArray(ep.characters)) ep.characters = [];
+        if (!Array.isArray(ep.shots)) ep.shots = [];
+
         var byPath = {};
-        var added = 0, updated = 0;
+        var added = 0;
+        var updatedSet = {};
+        var fixedCardCat = false;
+        var cardPaths = {};
+
         ep.assets.forEach(function (a) {
           var normalizedType = normalizeAssetType(a.type, a);
           if (a.type !== normalizedType) {
             a.type = normalizedType;
-            updated++;
+            updatedSet[a._uid] = true;
           }
-          if (a.path) byPath[a.path.trim()] = a;
+          var trimmedPath = String(a.path || '').trim();
+          if (a.path !== trimmedPath) {
+            a.path = trimmedPath;
+          }
+          var key = normalizePathKey(trimmedPath);
+          if (key && !byPath[key]) byPath[key] = a;
         });
 
         function mergeUsedIn(existing, shotIds) {
@@ -2487,50 +2512,73 @@
           return { text: Object.keys(set).join(', '), changed: changed };
         }
 
-        function upsert(path, type, name, shotIds, refPrompt) {
+        function upsert(path, type, name, shotIds, refPrompt, opts) {
           var p = String(path || '').trim();
           if (!p || /^上一镜/.test(p)) return;
+          var key = normalizePathKey(p);
           var rp = String(refPrompt || '').trim();
-          var canonicalType = normalizeAssetType(type, { path: p, name: name });
-          if (byPath[p]) {
+          var nm = String(name || '').trim() || '未命名资产';
+          var canonicalType = normalizeAssetType(type, { path: p, name: nm });
+          var isFromCard = Boolean(opts && opts.isFromCard);
+
+          if (byPath[key]) {
+            var existing = byPath[key];
             var didChange = false;
-            if (ASSET_TYPES.indexOf(byPath[p].type) === -1) {
-              byPath[p].type = canonicalType;
-              didChange = true;
+            var res = mergeUsedIn(existing.usedIn, shotIds);
+            if (res.changed) { existing.usedIn = res.text; didChange = true; }
+            if (isFromCard) {
+              if (existing.type !== canonicalType) { existing.type = canonicalType; didChange = true; }
+              if (existing.name !== nm) { existing.name = nm; didChange = true; }
+              if (rp && existing.refPrompt !== rp) { existing.refPrompt = rp; didChange = true; }
+            } else if (!cardPaths[key]) {
+              if (ASSET_TYPES.indexOf(existing.type) === -1) { existing.type = canonicalType; didChange = true; }
+              if ((!existing.name || existing.name === '未命名资产') && nm) { existing.name = nm; didChange = true; }
+              if (rp && existing.refPrompt !== rp) { existing.refPrompt = rp; didChange = true; }
             }
-            var res = mergeUsedIn(byPath[p].usedIn, shotIds);
-            if (res.changed) { byPath[p].usedIn = res.text; didChange = true; }
-            if (rp && byPath[p].refPrompt !== rp) { byPath[p].refPrompt = rp; didChange = true; }
-            if (didChange) updated++;
+            if (didChange) updatedSet[existing._uid] = true;
           } else {
-            var rec = { _uid: uid('a'), type: canonicalType, name: name, path: p, refPrompt: rp, usedIn: shotIds.join(', '), done: false };
+            var rec = { _uid: uid('a'), type: canonicalType, name: nm, path: p, refPrompt: rp, usedIn: shotIds.join(', '), done: false };
             ep.assets.push(rec);
-            byPath[p] = rec;
+            byPath[key] = rec;
             added++;
           }
         }
 
         ep.characters.forEach(function (c) {
-          if (!c.refPath) return;
-          var used = ep.shots.filter(function (s) {
-            return (s.subject + ' ' + s.action + ' ' + s.scene).indexOf(c.tag) !== -1;
-          }).map(function (s) { return s.id; });
-          var assetType = c.category === '场景' ? '场景参考图' : '角色参考图';
-          upsert(c.refPath, assetType, c.tag.replace(/^@/, '') + '参考图', used, c.refPrompt || '');
+          var cardCat = normalizeCardCategory(c.category);
+          if (c.category !== cardCat) {
+            c.category = cardCat;
+            fixedCardCat = true;
+          }
+          var baseName = String(c.tag || '').replace(/^@/, '').trim() || '未命名设定';
+          var assetPath = String(c.refPath || '').trim();
+          if (!assetPath || /[\\/]$/.test(assetPath) || assetPath === '02_refs') {
+            assetPath = (assetPath ? assetPath.replace(/[\\/]+$/, '') : '02_refs') + '/' + safeFilename(baseName) + '.png';
+          }
+          cardPaths[normalizePathKey(assetPath)] = true;
+          var assetType = cardCat === '场景' ? '场景参考图' : '角色参考图';
+          var assetName = baseName.slice(-3) === '参考图' ? baseName : baseName + '参考图';
+          var used = c.tag
+            ? ep.shots.filter(function (s) {
+              return (s.subject + ' ' + s.action + ' ' + s.scene).indexOf(c.tag) !== -1;
+            }).map(function (s) { return s.id; })
+            : [];
+          upsert(assetPath, assetType, assetName, used, c.refPrompt || '', { isFromCard: true });
         });
 
         ep.shots.forEach(function (s) {
-          if (s.firstFrameRef) upsert(s.firstFrameRef, '首帧', s.id + ' 首帧', [s.id], s.firstFramePrompt || '');
-          if (s.lastFrameRef) upsert(s.lastFrameRef, '尾帧', s.id + ' 尾帧', [s.id], s.lastFramePrompt || '');
+          if (s.firstFrameRef) upsert(s.firstFrameRef, '首帧', s.id + ' 首帧', [s.id], s.firstFramePrompt || '', { isFromCard: false });
+          if (s.lastFrameRef) upsert(s.lastFrameRef, '尾帧', s.id + ' 尾帧', [s.id], s.lastFramePrompt || '', { isFromCard: false });
         });
 
+        var updated = Object.keys(updatedSet).length;
+        if (added > 0 || updated > 0 || fixedCardCat) saveWorkspace();
+        renderHeader();
+        renderMusicAssets();
         if (added > 0 || updated > 0) {
-          saveWorkspace();
-          renderHeader();
-          renderMusicAssets();
           showToast('同步完成：新增 ' + added + ' 项，更新 ' + updated + ' 项');
         } else {
-          showToast('资产清单已是最新，无新增路径或生图词变化');
+          showToast('资产清单已是最新，共 ' + ep.assets.length + ' 项');
         }
       }
 
@@ -2678,13 +2726,13 @@
         var root = document.getElementById('tab-characters');
         var counts = { '角色': 0, '道具': 0, '场景': 0 };
         ep.characters.forEach(function (c) {
-          var k = CARD_CATEGORIES.indexOf(c.category) !== -1 ? c.category : '角色';
+          var k = normalizeCardCategory(c.category);
           counts[k]++;
         });
         var filter = ui.charCategoryFilter || 'ALL';
         var filtered = filter === 'ALL'
           ? ep.characters
-          : ep.characters.filter(function (c) { return (c.category || '角色') === filter; });
+          : ep.characters.filter(function (c) { return normalizeCardCategory(c.category) === filter; });
 
         var filterBar = '<button type="button" class="pill-btn' + (filter === 'ALL' ? ' is-active' : '') + '" data-char-filter="ALL">全部 (' + ep.characters.length + ')</button>' +
           CARD_CATEGORIES.map(function (cat) {
@@ -2696,7 +2744,7 @@
               (ep.characters.length === 0 ? '暂无资产设定卡。创建角色 / 道具 / 场景定妆卡后，即可在分镜中直接 @引用名 挂载参考图。' : '当前类型下暂无设定卡。') +
             '</p><button type="button" class="btn btn-primary" data-char-add="1">+ 新增设定卡</button></div>'
           : filtered.map(function (c) {
-            var cat = CARD_CATEGORIES.indexOf(c.category) !== -1 ? c.category : '角色';
+            var cat = normalizeCardCategory(c.category);
             var catCls = CARD_CAT_CLASS[cat] || 'cat-role';
             var links = countCharLinks(c.tag, ep);
             var hasSummary = Boolean(c.appearance || c.signature || c.outfit || c.note);
