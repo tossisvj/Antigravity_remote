@@ -1287,6 +1287,29 @@
     .asset-actions { display: flex; align-items: center; gap: 4px; flex-wrap: wrap; justify-content: flex-end; }
     .asset-row-has-prompt { align-items: center; }
 
+    /* Compact Action & Frame Strategy Badges */
+    .btn-mini {
+      height: 22px;
+      padding: 0 7px;
+      font-size: 11px;
+      border-radius: 5px;
+    }
+    .strategy-badge {
+      display: inline-flex;
+      align-items: center;
+      padding: 1px 6px;
+      border-radius: 4px;
+      border: 1px solid transparent;
+      font-size: 11px;
+      font-weight: 700;
+      white-space: nowrap;
+      flex-shrink: 0;
+    }
+    .fs-first  { color: #F59E0B; background: rgba(245, 158, 11, 0.14); border-color: rgba(245, 158, 11, 0.35); }
+    .fs-chain  { color: #38BDF8; background: rgba(56, 189, 248, 0.14); border-color: rgba(56, 189, 248, 0.35); }
+    .fs-lock   { color: #34D399; background: rgba(52, 211, 153, 0.14); border-color: rgba(52, 211, 153, 0.35); }
+    .fs-direct { color: #94A3B8; background: rgba(148, 163, 184, 0.14); border-color: rgba(148, 163, 184, 0.30); }
+
     /* Split-Screen Breakpoints (760px ~ 1360px) */
     @media (max-width: 1360px) {
       .char-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
@@ -1491,6 +1514,19 @@
         '道具': 'cat-prop',
         '场景': 'cat-scene'
       };
+      var FRAME_STRATEGIES = ['首帧生图', '接力上一镜尾帧', '首尾帧锁定', '仅参考图直出'];
+      var FRAME_STRATEGY_SHORT = {
+        '首帧生图': '首帧生图',
+        '接力上一镜尾帧': '接力尾帧',
+        '首尾帧锁定': '首尾锁定',
+        '仅参考图直出': '参考直出'
+      };
+      var FRAME_STRATEGY_CLASS = {
+        '首帧生图': 'fs-first',
+        '接力上一镜尾帧': 'fs-chain',
+        '首尾帧锁定': 'fs-lock',
+        '仅参考图直出': 'fs-direct'
+      };
       var ASSET_PREFIX = {
         '角色参考图': '02_refs/',
         '场景参考图': '02_refs/',
@@ -1557,6 +1593,9 @@
         '      "lighting": "光线",',
         '      "firstFrameRef": "02_refs/xxx_first.png",',
         '      "lastFrameRef": "",',
+        '      "frameStrategy": "首帧生图 或 接力上一镜尾帧 或 首尾帧锁定 或 仅参考图直出",',
+        '      "firstFramePrompt": "用于 Nano Banana / Flow 生成该镜首帧的完整提示词（16:9横屏，含构图、光线、无文字水印；非首帧生图类可留空）",',
+        '      "lastFramePrompt": "尾帧生图提示词或衔接说明（可选，无则留空）",',
         '      "status": "待生成",',
         '      "takes": 0,',
         '      "note": ""',
@@ -1600,7 +1639,8 @@
         var xiaomanRefPrompt = '写实电影感角色定妆三视图，同一画面横向并排展示正面全身、侧面全身、背面全身三个标准视角，外加右侧一幅正面头部近景特写。主体是一位22岁东亚年轻女性，清瘦柔和鹅蛋脸，齐肩微卷黑发，左耳佩戴一枚银色小月亮耳环，身穿米白粗针织开衫内搭深蓝亚麻长裙、脚穿深棕短靴，手持收拢的透明折叠雨伞。中性浅灰纯色无缝背景，均匀柔和无偏色平光，五官与服装比例在各视角严格一致，低饱和暖色调，35mm胶片质感，高清细节丰富，无文字，无标注，无水印。';
         var bellRefPrompt = '写实电影感核心道具定妆多视角设定图，同一画面横向整齐排布正面、侧面、仰视底部与局部微距细节四个视角。主体是一枚掌心大小的做旧黄铜手摇铃，圆润古旧铃身表面带有细密铜绿氧化斑与细腻划痕，顶部木柄包浆温润，系着褪色深红编织流苏，铃口边缘透出极微弱的琥珀色暖光。纯色深暖灰无缝背景，均匀无偏色柔和布光，金属与织物纹理高度统一，35mm胶片质感，低饱和暖色调，无文字，无标注，无水印。';
         var alleyRefPrompt = '写实电影感纯净场景空镜参考图，空无一人，无任何路人、车辆与现代发光招牌汉字。江南老城窄巷梅雨夜晚全景，湿润起伏的青石板路如镜面般倒映两侧木质屋檐下暖黄色纸灯笼的柔光，青砖黛瓦墙壁带着深色雨渍与苔藓，巷尾薄雾弥漫，一盏昏黄旧木门廊灯在远处微亮。平视略低机位，从左向右延伸的纵深构图，低饱和暖色调配青灰雨夜暗部，35mm胶片质感，高清细节丰富，无文字，无招牌字，无水印。';
-        var s01FirstPrompt = '写实电影感首帧画面，引用 @小满 与 @梅雨老巷：宽画幅全景，@小满 撑着透明雨伞位于画面左侧三分之一处，正准备沿湿润青石板路向右迈步，暖黄灯笼勾勒侧逆轮廓光，前景带细微雨丝虚化，低饱和暖色调，35mm胶片质感，高清细节丰富，无文字无水印。';
+        var s01FirstPrompt = '16:9 横屏写实电影感首帧画面，引用 @小满 与 @梅雨老巷：宽画幅全景，@小满 撑着透明雨伞位于画面左侧三分之一处，正准备沿湿润青石板路向右迈步，暖黄灯笼勾勒侧逆轮廓光，前景带细微雨丝虚化，低饱和暖色调，35mm胶片质感，高清细节丰富，无文字，无水印。';
+        var s02FirstPrompt = '16:9 横屏写实电影感首帧，引用 @小满 与 @梅雨老巷：旧书店半掩复古木门外，@小满 手收透明雨伞立于门阶左侧，门内暖橙台灯光倾泻在湿润青石阶上，与门外冷蓝雨夜形成冷暖对比，35mm胶片质感，低饱和暖色调，高清细节丰富，无文字，无招牌字，无水印。';
         return {
           id: 'ep_sample_01',
           createdAt: new Date().toISOString(),
@@ -1660,6 +1700,9 @@
               lighting: '暖色路灯勾勒侧逆轮廓光，暗部带青灰雨夜漫反射',
               firstFrameRef: '02_refs/s01_alley_first.png',
               lastFrameRef: '02_refs/s01_01_last.png',
+              frameStrategy: '首尾帧锁定',
+              firstFramePrompt: s01FirstPrompt,
+              lastFramePrompt: '尾帧定格在小满行至巷尾木门前、抬头望见檐下微光铜铃的构图，衔接 S01-02 特写',
               status: '已入剪辑',
               takes: 3,
               note: '第 3 抽雨丝和人物步态最稳'
@@ -1677,6 +1720,9 @@
               lighting: '屋檐暖光灯罩聚焦主体，背景冷蓝散景虚化',
               firstFrameRef: '上一镜尾帧 (S01-01)',
               lastFrameRef: '',
+              frameStrategy: '接力上一镜尾帧',
+              firstFramePrompt: '',
+              lastFramePrompt: '尾帧定格铜铃微光呼吸最亮一瞬，准备切入书店门口',
               status: '已选片',
               takes: 4,
               note: '光晕自然，待叠入清脆铜铃音效'
@@ -1694,6 +1740,9 @@
               lighting: '门内暖橙台灯光与门外冷蓝雨夜形成鲜明冷暖对比',
               firstFrameRef: '02_refs/s02_bookstore_entry.png',
               lastFrameRef: '',
+              frameStrategy: '首帧生图',
+              firstFramePrompt: s02FirstPrompt,
+              lastFramePrompt: '',
               status: '生成中',
               takes: 2,
               note: '注意门轴开启保持从左到右流畅'
@@ -1709,8 +1758,11 @@
               shotSize: '中近景',
               cameraMove: '轻微手持微晃',
               lighting: '单盏绿色玻璃罩台灯打出柔和暖调侧光',
-              firstFrameRef: '上一镜尾帧 (S02-01)',
+              firstFrameRef: '',
               lastFrameRef: '',
+              frameStrategy: '仅参考图直出',
+              firstFramePrompt: '',
+              lastFramePrompt: '',
               status: '待生成',
               takes: 0,
               note: '示例触发黄色防废片提示：建议改侧背影+画外音'
@@ -1770,6 +1822,17 @@
         };
       }
 
+      function inferFrameStrategy(raw) {
+        if (raw && FRAME_STRATEGIES.indexOf(raw.frameStrategy) !== -1) return raw.frameStrategy;
+        var first = String((raw && raw.firstFrameRef) || '').trim();
+        var last = String((raw && raw.lastFrameRef) || '').trim();
+        var fp = String((raw && raw.firstFramePrompt) || '').trim();
+        if (/^上一镜/.test(first)) return '接力上一镜尾帧';
+        if (first && last) return '首尾帧锁定';
+        if (first || fp) return '首帧生图';
+        return '仅参考图直出';
+      }
+
       function normalizeShot(raw, idx) {
         if (!raw || typeof raw !== 'object') return null;
         var dur = Number(raw.duration);
@@ -1789,6 +1852,9 @@
           lighting: String(raw.lighting || '').trim(),
           firstFrameRef: String(raw.firstFrameRef || '').trim(),
           lastFrameRef: String(raw.lastFrameRef || '').trim(),
+          frameStrategy: inferFrameStrategy(raw),
+          firstFramePrompt: String(raw.firstFramePrompt || '').trim(),
+          lastFramePrompt: String(raw.lastFramePrompt || '').trim(),
           status: st,
           takes: Number.isFinite(takes) && takes >= 0 ? takes : 0,
           note: String(raw.note || '').trim()
@@ -1869,6 +1935,9 @@
               subject: s.subject, action: s.action, scene: s.scene,
               shotSize: s.shotSize, cameraMove: s.cameraMove, lighting: s.lighting,
               firstFrameRef: s.firstFrameRef, lastFrameRef: s.lastFrameRef,
+              frameStrategy: inferFrameStrategy(s),
+              firstFramePrompt: s.firstFramePrompt || '',
+              lastFramePrompt: s.lastFramePrompt || '',
               status: s.status, takes: s.takes, note: s.note
             };
           }),
@@ -2038,7 +2107,7 @@
       function pathBasename(path) {
         var p = String(path || '').trim();
         if (!p) return '';
-        var parts = p.split('/');
+        var parts = p.split(/[\\/]/);
         return parts[parts.length - 1] || p;
       }
 
@@ -2288,13 +2357,24 @@
         }
         lines.push('## 二、分镜提示词（' + (autoExpand ? '已展开 @ 为文字描述' : '保留 @引用原名 · 适配 Flow 直接 @ 参考图') + '）', '');
         ep.shots.forEach(function (s) {
+          var fs = inferFrameStrategy(s);
           lines.push('### ' + s.id + ' · ' + s.model + ' · ' + fmtDur(s.duration) + ' [' + s.status + ' | 抽卡 ' + s.takes + '次]');
+          lines.push('- 首尾帧策略：' + fs);
           var refs = findShotMountedRefs(s, ep);
           if (refs.length) {
             lines.push('- 挂载参考图：' + refs.map(function (r) { return r.tag + (r.refPath ? ' (`' + r.refPath + '`)' : ' (待补路径)'); }).join('，'));
           }
           if (s.firstFrameRef || s.lastFrameRef) {
             lines.push('- 首帧：' + (s.firstFrameRef || '-') + ' ｜ 尾帧：' + (s.lastFrameRef || '-'));
+          }
+          if (s.firstFramePrompt) {
+            lines.push('- 首帧生图提示词 (firstFramePrompt)：');
+            lines.push('```text');
+            lines.push(s.firstFramePrompt);
+            lines.push('```');
+          }
+          if (s.lastFramePrompt) {
+            lines.push('- 尾帧生图/衔接说明：' + s.lastFramePrompt);
           }
           lines.push('```text');
           lines.push(buildEightPartPrompt(s, ep, autoExpand));
@@ -2343,13 +2423,13 @@
 
       function exportCsv(ep) {
         var autoExpand = Boolean(workspace.settings.autoExpandCharacters);
-        var headers = ['镜号', '场次', '模型', '时长(s)', '主体', '动作', '场景', '景别', '运镜', '光线', '首帧参考', '尾帧参考', '状态', '抽卡次数', '完整提示词', '返工备注'];
+        var headers = ['镜号', '场次', '模型', '时长(s)', '首尾帧策略', '主体', '动作', '场景', '景别', '运镜', '光线', '首帧参考', '首帧生图提示词', '尾帧参考', '状态', '抽卡次数', '完整提示词', '返工备注'];
         var rows = [headers.map(csvCell).join(',')];
         ep.shots.forEach(function (s) {
           rows.push([
-            s.id, getScenePrefix(s.id), s.model, s.duration,
+            s.id, getScenePrefix(s.id), s.model, s.duration, inferFrameStrategy(s),
             s.subject, s.action, s.scene, s.shotSize, s.cameraMove, s.lighting,
-            s.firstFrameRef, s.lastFrameRef, s.status, s.takes,
+            s.firstFrameRef, s.firstFramePrompt || '', s.lastFrameRef, s.status, s.takes,
             buildEightPartPrompt(s, ep, autoExpand), s.note
           ].map(csvCell).join(','));
         });
@@ -2409,8 +2489,8 @@
         });
 
         ep.shots.forEach(function (s) {
-          if (s.firstFrameRef) upsert(s.firstFrameRef, '首帧', s.id + ' 首帧', [s.id], '');
-          if (s.lastFrameRef) upsert(s.lastFrameRef, '尾帧', s.id + ' 尾帧', [s.id], '');
+          if (s.firstFrameRef) upsert(s.firstFrameRef, '首帧', s.id + ' 首帧', [s.id], s.firstFramePrompt || '');
+          if (s.lastFrameRef) upsert(s.lastFrameRef, '尾帧', s.id + ' 尾帧', [s.id], s.lastFramePrompt || '');
         });
 
         if (added > 0 || updated > 0) {
@@ -2613,7 +2693,8 @@
                   '<span class="char-meta-key">参考图路径</span>' +
                   (c.refPath
                     ? '<span class="path-inline" title="' + esc(c.refPath) + '">' + esc(c.refPath) + '</span>' +
-                      '<button type="button" class="btn btn-ghost btn-sm btn-icon" data-copy-text="' + esc(c.refPath) + '" title="复制路径" aria-label="复制参考图路径">⧉</button>'
+                      '<button type="button" class="btn btn-ghost btn-sm btn-icon" data-copy-text="' + esc(c.refPath) + '" title="复制完整路径" aria-label="复制参考图路径">⧉</button>' +
+                      '<button type="button" class="btn btn-secondary btn-sm btn-mini" data-copy-filename="' + esc(c.refPath) + '" title="复制文件名：' + esc(pathBasename(c.refPath)) + '">复制文件名</button>'
                     : '<span style="color:var(--ink-muted)">未填写路径</span>') +
                 '</div>' +
                 '<div style="display:flex;flex-direction:column;gap:4px">' +
@@ -2625,7 +2706,7 @@
                 summaryHtml +
                 '<div class="char-foot">' +
                   '<button type="button" class="btn btn-primary btn-sm" data-char-copy-refprompt="' + esc(c._uid) + '">一键复制参考图提示词</button>' +
-                  '<button type="button" class="btn btn-secondary btn-sm" data-char-copy-tag="' + esc(c._uid) + '">复制 @引用名</button>' +
+                  '<button type="button" class="btn btn-secondary btn-sm" data-char-copy-name="' + esc(c._uid) + '">复制名称（无@）</button>' +
                   '<button type="button" class="btn btn-secondary btn-sm" data-char-edit="' + esc(c._uid) + '">编辑</button>' +
                   '<button type="button" class="btn btn-danger-ghost btn-sm" data-char-del="' + esc(c._uid) + '">删除</button>' +
                 '</div>' +
@@ -2703,7 +2784,7 @@
           if (ui.sceneFilter !== 'ALL' && getScenePrefix(s.id) !== ui.sceneFilter) return false;
           if (ui.statusFilter !== 'ALL' && s.status !== ui.statusFilter) return false;
           if (q) {
-            var hay = [s.id, s.subject, s.action, s.scene, s.shotSize, s.cameraMove, s.lighting, s.note].join(' ').toLowerCase();
+            var hay = [s.id, s.subject, s.action, s.scene, s.shotSize, s.cameraMove, s.lighting, inferFrameStrategy(s), s.firstFramePrompt, s.note].join(' ').toLowerCase();
             if (hay.indexOf(q) === -1) return false;
           }
           return true;
@@ -2759,7 +2840,10 @@
                 '</div>'
               : '';
 
-            var frameHtml = '';
+            var fs = inferFrameStrategy(s);
+            var fsShort = FRAME_STRATEGY_SHORT[fs] || fs;
+            var fsCls = FRAME_STRATEGY_CLASS[fs] || 'fs-direct';
+            var frameHtml = '<span class="strategy-badge ' + fsCls + '" title="首尾帧策略：' + esc(fs) + '">' + esc(fsShort) + '</span>';
             var mountedRefs = findShotMountedRefs(s, ep);
             mountedRefs.forEach(function (ref) {
               var catCls = CARD_CAT_CLASS[ref.category] || 'cat-role';
@@ -2887,24 +2971,62 @@
 
       function renderMountedRefsHtml(shot, ep) {
         var refs = findShotMountedRefs(shot, ep);
-        var head = '<div class="mounted-refs-head"><span>本镜需挂载参考图 (' + refs.length + ')</span><span style="font-weight:400;color:var(--ink-muted)">自动扫描主体与场景中的 @</span></div>';
-        if (!refs.length) {
-          return head + '<div style="font-size:11.5px;color:var(--ink-muted)">尚未引用已建好的 @设定卡，可在下方点击色标快捷插入。</div>';
-        }
-        return head + refs.map(function (c) {
+        var hasFirst = Boolean(shot.firstFrameRef && String(shot.firstFrameRef).trim());
+        var hasLast = Boolean(shot.lastFrameRef && String(shot.lastFrameRef).trim());
+        var total = refs.length + (hasFirst ? 1 : 0) + (hasLast ? 1 : 0);
+        var fs = inferFrameStrategy(shot);
+        var fsCls = FRAME_STRATEGY_CLASS[fs] || 'fs-direct';
+        var head = '<div class="mounted-refs-head"><span>本镜需挂载参考图 (' + total + ')</span><span class="strategy-badge ' + fsCls + '">' + esc(fs) + '</span></div>';
+        var items = [];
+
+        refs.forEach(function (c) {
           var cat = CARD_CATEGORIES.indexOf(c.category) !== -1 ? c.category : '角色';
           var catCls = CARD_CAT_CLASS[cat] || 'cat-role';
-          return (
+          items.push(
             '<div class="mounted-ref-item">' +
               '<span class="cat-badge ' + catCls + '">' + esc(cat) + '</span>' +
               '<span class="tag-chip ' + catCls + '" style="font-size:11.5px;padding:1px 6px">' + esc(c.tag) + '</span>' +
               (c.refPath
                 ? '<span class="path-inline" title="' + esc(c.refPath) + '">' + esc(c.refPath) + '</span>' +
-                  '<button type="button" class="btn btn-ghost btn-sm btn-icon" data-copy-text="' + esc(c.refPath) + '" title="复制文件路径" aria-label="复制参考图路径">⧉</button>'
+                  '<button type="button" class="btn btn-ghost btn-sm btn-icon" data-copy-text="' + esc(c.refPath) + '" title="复制完整路径" aria-label="复制参考图路径">⧉</button>' +
+                  '<button type="button" class="btn btn-secondary btn-sm btn-mini" data-copy-filename="' + esc(c.refPath) + '" title="复制文件名：' + esc(pathBasename(c.refPath)) + '">复制文件名</button>'
                 : '<span style="font-size:11.5px;color:var(--ink-muted);flex:1">待补参考图路径</span>') +
             '</div>'
           );
-        }).join('');
+        });
+
+        if (hasFirst) {
+          var isChain = /^上一镜/.test(shot.firstFrameRef);
+          items.push(
+            '<div class="mounted-ref-item">' +
+              '<span class="cat-badge ' + (isChain ? 'fs-chain' : 'fs-first') + '">首帧</span>' +
+              '<span class="path-inline" title="' + esc(shot.firstFrameRef) + '">' + esc(shot.firstFrameRef) + '</span>' +
+              (!isChain
+                ? '<button type="button" class="btn btn-ghost btn-sm btn-icon" data-copy-text="' + esc(shot.firstFrameRef) + '" title="复制完整路径" aria-label="复制首帧路径">⧉</button>' +
+                  '<button type="button" class="btn btn-secondary btn-sm btn-mini" data-copy-filename="' + esc(shot.firstFrameRef) + '" title="复制文件名：' + esc(pathBasename(shot.firstFrameRef)) + '">复制文件名</button>'
+                : '') +
+            '</div>'
+          );
+        }
+
+        if (hasLast) {
+          var isLastChain = /^上一镜/.test(shot.lastFrameRef);
+          items.push(
+            '<div class="mounted-ref-item">' +
+              '<span class="cat-badge fs-lock">尾帧</span>' +
+              '<span class="path-inline" title="' + esc(shot.lastFrameRef) + '">' + esc(shot.lastFrameRef) + '</span>' +
+              (!isLastChain
+                ? '<button type="button" class="btn btn-ghost btn-sm btn-icon" data-copy-text="' + esc(shot.lastFrameRef) + '" title="复制完整路径" aria-label="复制尾帧路径">⧉</button>' +
+                  '<button type="button" class="btn btn-secondary btn-sm btn-mini" data-copy-filename="' + esc(shot.lastFrameRef) + '" title="复制文件名：' + esc(pathBasename(shot.lastFrameRef)) + '">复制文件名</button>'
+                : '') +
+            '</div>'
+          );
+        }
+
+        if (!items.length) {
+          return head + '<div style="font-size:11.5px;color:var(--ink-muted)">尚未引用 @设定卡或填写首/尾帧参考图，可在下方快捷插入。</div>';
+        }
+        return head + items.join('');
       }
 
       function updateDrawerLiveAreas() {
@@ -3026,7 +3148,15 @@
               '<button type="button" class="link-inline" id="btn-jump-overview">去总控台修改</button>' +
             '</div>' +
 
-            '<div class="section-divider">首/尾帧参考与返工备注</div>' +
+            '<div class="section-divider">首尾帧策略与生图词</div>' +
+            '<div class="field">' +
+              '<label class="field-label" for="dr-frame-strategy">首尾帧策略</label>' +
+              '<select id="dr-frame-strategy" class="select" data-dr-field="frameStrategy">' +
+                FRAME_STRATEGIES.map(function (st) {
+                  return '<option value="' + esc(st) + '"' + (inferFrameStrategy(shot) === st ? ' selected' : '') + '>' + esc(st) + '</option>';
+                }).join('') +
+              '</select>' +
+            '</div>' +
             '<div class="field">' +
               '<label class="field-label" for="dr-first">首帧参考</label>' +
               '<div class="input-action-row">' +
@@ -3034,7 +3164,15 @@
                 '<button type="button" class="btn btn-secondary btn-sm" id="btn-set-prev-tail"' + (prevShot ? '' : ' disabled title="当前已是第一镜"') + '>设为上一镜尾帧</button>' +
               '</div>' +
             '</div>' +
+            '<div class="field">' +
+              '<label class="field-label" for="dr-first-prompt"><span>首帧生图提示词 (firstFramePrompt)</span><button type="button" class="btn btn-primary btn-sm btn-mini" id="btn-drawer-copy-first-prompt">一键复制首帧生图词</button></label>' +
+              '<textarea id="dr-first-prompt" class="textarea" rows="3" data-dr-field="firstFramePrompt" placeholder="16:9 横屏，含构图、光线、@资产引用，无文字无水印…">' + esc(shot.firstFramePrompt || '') + '</textarea>' +
+            '</div>' +
             '<div class="field"><label class="field-label" for="dr-last">尾帧参考</label><input id="dr-last" class="input mono" data-dr-field="lastFrameRef" value="' + esc(shot.lastFrameRef) + '" placeholder="02_refs/s01_last.png" /></div>' +
+            '<div class="field">' +
+              '<label class="field-label" for="dr-last-prompt"><span>尾帧生图 / 衔接说明（可选）</span>' + (shot.lastFramePrompt ? '<button type="button" class="btn btn-secondary btn-sm btn-mini" id="btn-drawer-copy-last-prompt">复制尾帧说明</button>' : '') + '</label>' +
+              '<textarea id="dr-last-prompt" class="textarea" rows="2" data-dr-field="lastFramePrompt" placeholder="尾帧构图定格或衔接下一镜的说明…">' + esc(shot.lastFramePrompt || '') + '</textarea>' +
+            '</div>' +
             '<div class="field"><label class="field-label" for="dr-note">返工备注</label><textarea id="dr-note" class="textarea" rows="2" data-dr-field="note" placeholder="记录抽卡问题、调优建议等">' + esc(shot.note) + '</textarea></div>' +
           '</div>' +
           '<div class="drawer-foot">' +
@@ -3478,6 +3616,12 @@
           copyText(copyPath.getAttribute('data-copy-text')).then(function () { showToast('已复制路径'); });
           return;
         }
+        var copyFn = e.target.closest('[data-copy-filename]');
+        if (copyFn) {
+          var fname = pathBasename(copyFn.getAttribute('data-copy-filename'));
+          copyText(fname).then(function () { flashButtonCopied(copyFn, '已复制'); showToast('已复制文件名：' + fname); });
+          return;
+        }
         var copyRp = e.target.closest('[data-char-copy-refprompt]');
         if (copyRp) {
           var crp = activeEp().characters.find(function (x) { return x._uid === copyRp.getAttribute('data-char-copy-refprompt'); });
@@ -3487,11 +3631,12 @@
           }
           return;
         }
-        var copyTag = e.target.closest('[data-char-copy-tag]');
-        if (copyTag) {
-          var ct = activeEp().characters.find(function (x) { return x._uid === copyTag.getAttribute('data-char-copy-tag'); });
-          if (ct) {
-            copyText(ct.tag).then(function () { flashButtonCopied(copyTag, '已复制'); showToast('已复制 ' + ct.tag); });
+        var copyName = e.target.closest('[data-char-copy-name]');
+        if (copyName) {
+          var cn = activeEp().characters.find(function (x) { return x._uid === copyName.getAttribute('data-char-copy-name'); });
+          if (cn) {
+            var cleanName = String(cn.tag || '').replace(/^@+/, '');
+            copyText(cleanName).then(function () { flashButtonCopied(copyName, '已复制'); showToast('已复制名称：' + cleanName); });
           }
           return;
         }
@@ -3629,9 +3774,15 @@
         renderShotsTab();
       });
       document.getElementById('shot-drawer').addEventListener('change', function (e) {
-        if (e.target.getAttribute('data-dr-field') === 'status') {
+        var field = e.target.getAttribute('data-dr-field');
+        if (field === 'status' || field === 'frameStrategy') {
           var shot = activeEp().shots.find(function (x) { return x._uid === ui.selectedShotUid; });
-          if (shot) { shot.status = e.target.value; saveWorkspace(); renderShotsTab(); }
+          if (shot) {
+            shot[field] = e.target.value;
+            saveWorkspace();
+            updateDrawerLiveAreas();
+            renderShotsTab();
+          }
         }
       });
       document.getElementById('shot-drawer').addEventListener('click', function (e) {
@@ -3640,6 +3791,12 @@
         var copyPath = e.target.closest('[data-copy-text]');
         if (copyPath) {
           copyText(copyPath.getAttribute('data-copy-text')).then(function () { showToast('已复制参考图路径'); });
+          return;
+        }
+        var copyFn = e.target.closest('[data-copy-filename]');
+        if (copyFn) {
+          var fname = pathBasename(copyFn.getAttribute('data-copy-filename'));
+          copyText(fname).then(function () { flashButtonCopied(copyFn, '已复制'); showToast('已复制文件名：' + fname); });
           return;
         }
         var targetBtn = e.target.closest('[data-insert-target]');
@@ -3666,6 +3823,20 @@
           var motion = buildMotionOnlyPrompt(shot);
           if (!motion) { showToast('请先填写动作、运镜或光线', true); return; }
           copyText(motion).then(function () { flashButtonCopied(mBtn, '已复制动态'); showToast('已复制 ' + shot.id + ' 动态词'); });
+          return;
+        }
+        if (e.target.closest('#btn-drawer-copy-first-prompt')) {
+          var fpBtn = e.target.closest('button');
+          var fp = String(shot.firstFramePrompt || '').trim();
+          if (!fp) { showToast('尚未填写首帧生图词，请先在下方输入', true); return; }
+          copyText(fp).then(function () { flashButtonCopied(fpBtn, '已复制'); showToast('已复制 ' + shot.id + ' 首帧生图词'); });
+          return;
+        }
+        if (e.target.closest('#btn-drawer-copy-last-prompt')) {
+          var lpBtn = e.target.closest('button');
+          var lp = String(shot.lastFramePrompt || '').trim();
+          if (!lp) { showToast('尚未填写尾帧说明', true); return; }
+          copyText(lp).then(function () { flashButtonCopied(lpBtn, '已复制'); showToast('已复制 ' + shot.id + ' 尾帧说明'); });
           return;
         }
         var navBtn = e.target.closest('[data-drawer-nav]');
@@ -3716,6 +3887,7 @@
         if (e.target.closest('#btn-set-prev-tail')) {
           if (idx > 0) {
             shot.firstFrameRef = '上一镜尾帧 (' + ep.shots[idx - 1].id + ')';
+            if (shot.frameStrategy !== '首尾帧锁定') shot.frameStrategy = '接力上一镜尾帧';
             saveWorkspace(); renderShotsTab(); renderDrawer();
             showToast('已设为上一镜尾帧：' + ep.shots[idx - 1].id);
           }
