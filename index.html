@@ -1872,12 +1872,33 @@
         };
       }
 
+      function normalizeAssetType(rawType, rawAsset) {
+        var t = String(rawType || '').trim();
+        if (ASSET_TYPES.indexOf(t) !== -1) return t;
+        if (t) {
+          if (/首帧|起帧|first[\s_-]?frame|start[\s_-]?frame/i.test(t)) return '首帧';
+          if (/尾帧|末帧|终帧|last[\s_-]?frame|end[\s_-]?frame/i.test(t)) return '尾帧';
+          if (/配音|音效|音频|配乐|音乐|声音|拟音|旁白|台词|bgm|sfx|audio|voice|music|sound/i.test(t)) return '配音与音效';
+          if (/场景|空镜|环境|背景|外景|内景|scene|env|background/i.test(t)) return '场景参考图';
+          if (/成片|镜头|视频|原片|剪辑|raw|video|clip|final|shot/i.test(t)) return '成片镜头';
+          if (/角色|人物|主角|配角|道具|物品|服装|三视图|定妆|参考|char|prop|ref/i.test(t)) return '角色参考图';
+        }
+        var p = String((rawAsset && rawAsset.path) || '').trim();
+        var n = String((rawAsset && rawAsset.name) || '').trim();
+        var hint = p + ' ' + n;
+        if (/\.(wav|mp3|aac|flac|ogg|m4a)$/i.test(p) || /^06_assets[\\/]/i.test(p) || /配音|音效|音频|配乐|bgm|sfx/i.test(hint)) return '配音与音效';
+        if (/\.(mp4|mov|webm|mkv)$/i.test(p) || /^(04_raw|05_final)[\\/]/i.test(p)) return '成片镜头';
+        if (/首帧|first/i.test(hint)) return '首帧';
+        if (/尾帧|last/i.test(hint)) return '尾帧';
+        if (/场景|空镜|scene/i.test(hint)) return '场景参考图';
+        return '角色参考图';
+      }
+
       function normalizeAsset(raw) {
         if (!raw || typeof raw !== 'object') return null;
-        var type = ASSET_TYPES.indexOf(raw.type) !== -1 ? raw.type : '场景参考图';
         return {
           _uid: String(raw._uid || uid('a')),
-          type: type,
+          type: normalizeAssetType(raw.type, raw),
           name: String(raw.name || '').trim() || '未命名资产',
           path: String(raw.path || '').trim(),
           refPrompt: String(raw.refPrompt || '').trim(),
@@ -1948,7 +1969,7 @@
             })
           },
           assets: ep.assets.map(function (a) {
-            return { type: a.type, name: a.name, path: a.path, refPrompt: a.refPrompt || '', usedIn: a.usedIn, done: a.done };
+            return { type: normalizeAssetType(a.type, a), name: a.name, path: a.path, refPrompt: a.refPrompt || '', usedIn: a.usedIn, done: a.done };
           })
         };
       }
@@ -2446,10 +2467,15 @@
       function syncAssetsFromData() {
         var ep = activeEp();
         var byPath = {};
+        var added = 0, updated = 0;
         ep.assets.forEach(function (a) {
+          var normalizedType = normalizeAssetType(a.type, a);
+          if (a.type !== normalizedType) {
+            a.type = normalizedType;
+            updated++;
+          }
           if (a.path) byPath[a.path.trim()] = a;
         });
-        var added = 0, updated = 0;
 
         function mergeUsedIn(existing, shotIds) {
           var set = {};
@@ -2465,14 +2491,19 @@
           var p = String(path || '').trim();
           if (!p || /^上一镜/.test(p)) return;
           var rp = String(refPrompt || '').trim();
+          var canonicalType = normalizeAssetType(type, { path: p, name: name });
           if (byPath[p]) {
             var didChange = false;
+            if (ASSET_TYPES.indexOf(byPath[p].type) === -1) {
+              byPath[p].type = canonicalType;
+              didChange = true;
+            }
             var res = mergeUsedIn(byPath[p].usedIn, shotIds);
             if (res.changed) { byPath[p].usedIn = res.text; didChange = true; }
             if (rp && byPath[p].refPrompt !== rp) { byPath[p].refPrompt = rp; didChange = true; }
             if (didChange) updated++;
           } else {
-            var rec = { _uid: uid('a'), type: type, name: name, path: p, refPrompt: rp, usedIn: shotIds.join(', '), done: false };
+            var rec = { _uid: uid('a'), type: canonicalType, name: name, path: p, refPrompt: rp, usedIn: shotIds.join(', '), done: false };
             ep.assets.push(rec);
             byPath[p] = rec;
             added++;
@@ -3188,9 +3219,18 @@
       function renderMusicAssets() {
         var ep = activeEp();
         var root = document.getElementById('tab-music-assets');
+        if (ui.assetFilter !== 'ALL' && ASSET_TYPES.indexOf(ui.assetFilter) === -1) {
+          ui.assetFilter = 'ALL';
+        }
         var typeCounts = {};
         ASSET_TYPES.forEach(function (t) { typeCounts[t] = 0; });
-        ep.assets.forEach(function (a) { typeCounts[a.type] = (typeCounts[a.type] || 0) + 1; });
+        var fixedType = false;
+        ep.assets.forEach(function (a) {
+          var canonical = normalizeAssetType(a.type, a);
+          if (a.type !== canonical) { a.type = canonical; fixedType = true; }
+          typeCounts[canonical] = (typeCounts[canonical] || 0) + 1;
+        });
+        if (fixedType) saveWorkspace();
 
         var cuesHtml = ep.music.cues.length === 0
           ? '<div class="empty-box"><p>还没有配乐段落，点击右上角添加。</p></div>'
@@ -3221,7 +3261,7 @@
 
         var filteredAssets = ui.assetFilter === 'ALL'
           ? ep.assets
-          : ep.assets.filter(function (a) { return a.type === ui.assetFilter; });
+          : ep.assets.filter(function (a) { return normalizeAssetType(a.type, a) === ui.assetFilter; });
 
         var filterBar = '<button type="button" class="pill-btn' + (ui.assetFilter === 'ALL' ? ' is-active' : '') + '" data-asset-filter="ALL">全部 (' + ep.assets.length + ')</button>' +
           ASSET_TYPES.map(function (t) {
@@ -3231,10 +3271,11 @@
         var assetsHtml = filteredAssets.length === 0
           ? '<div class="empty-box"><p>该分类下暂无资产，可点击「从设定卡与分镜同步资产」或手动新增。</p></div>'
           : filteredAssets.map(function (a) {
+            var canonType = normalizeAssetType(a.type, a);
             return (
               '<div class="asset-row' + (a.done ? ' is-done' : '') + '">' +
                 '<input type="checkbox" class="asset-check" data-asset-toggle="' + esc(a._uid) + '"' + (a.done ? ' checked' : '') + ' aria-label="标记资产完成" />' +
-                '<span class="type-badge">' + esc(a.type) + '</span>' +
+                '<span class="type-badge">' + esc(canonType) + '</span>' +
                 '<span class="asset-name" title="' + esc(a.name) + '">' + esc(a.name) + '</span>' +
                 '<div class="asset-path-cell" style="display:flex;align-items:center;gap:4px;min-width:0">' +
                   '<span class="path-inline" title="' + esc(a.path) + '">' + esc(a.path || '未填路径') + '</span>' +
@@ -3306,7 +3347,9 @@
       function openAssetModal(assetUid) {
         var ep = activeEp();
         var existing = assetUid ? ep.assets.find(function (a) { return a._uid === assetUid; }) : null;
-        var v = existing || { type: ui.assetFilter !== 'ALL' ? ui.assetFilter : '角色参考图', name: '', path: '', refPrompt: '', usedIn: '', done: false };
+        var v = existing
+          ? { _uid: existing._uid, type: normalizeAssetType(existing.type, existing), name: existing.name, path: existing.path, refPrompt: existing.refPrompt, usedIn: existing.usedIn, done: existing.done }
+          : { type: ui.assetFilter !== 'ALL' && ASSET_TYPES.indexOf(ui.assetFilter) !== -1 ? ui.assetFilter : '角色参考图', name: '', path: '', refPrompt: '', usedIn: '', done: false };
         if (!v.path) v.path = ASSET_PREFIX[v.type] || '02_refs/';
         var html =
           '<div class="field-grid">' +
@@ -3324,11 +3367,12 @@
           var name = document.getElementById('af-name').value.trim();
           var err = document.getElementById('af-err');
           if (!name) { err.textContent = '请填写资产名称'; err.hidden = false; return false; }
+          var rawPath = document.getElementById('af-path').value.trim();
           var obj = {
             _uid: existing ? existing._uid : uid('a'),
-            type: document.getElementById('af-type').value,
+            type: normalizeAssetType(document.getElementById('af-type').value, { path: rawPath, name: name }),
             name: name,
-            path: document.getElementById('af-path').value.trim(),
+            path: rawPath,
             refPrompt: document.getElementById('af-refprompt').value.trim(),
             usedIn: document.getElementById('af-used').value.trim(),
             done: document.getElementById('af-done').checked
