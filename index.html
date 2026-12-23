@@ -777,7 +777,8 @@
       align-items: center;
       gap: 5px;
       flex-wrap: wrap;
-      flex-shrink: 0;
+      min-width: 0;
+      max-width: 100%;
     }
     .frame-badge {
       display: inline-flex;
@@ -1144,6 +1145,148 @@
     .toast.is-show { opacity: 1; transform: translateX(-50%) translateY(0); }
     .toast.is-err { background: var(--danger); color: #111317; }
 
+    /* Category Badges & Tints (Role / Prop / Scene) */
+    .cat-role { color: #38BDF8; background: rgba(56, 189, 248, 0.14); border-color: rgba(56, 189, 248, 0.35); }
+    .cat-prop { color: #FBBF24; background: rgba(251, 191, 36, 0.14); border-color: rgba(251, 191, 36, 0.35); }
+    .cat-scene { color: #34D399; background: rgba(52, 211, 153, 0.14); border-color: rgba(52, 211, 153, 0.35); }
+    .cat-badge {
+      display: inline-flex;
+      align-items: center;
+      height: 21px;
+      padding: 0 7px;
+      border-radius: 5px;
+      border: 1px solid transparent;
+      font-size: 11px;
+      font-weight: 700;
+      white-space: nowrap;
+      flex-shrink: 0;
+    }
+    .tag-chip.cat-role { color: #38BDF8; background: rgba(56, 189, 248, 0.12); border-color: rgba(56, 189, 248, 0.32); }
+    .tag-chip.cat-prop { color: #FBBF24; background: rgba(251, 191, 36, 0.12); border-color: rgba(251, 191, 36, 0.32); }
+    .tag-chip.cat-scene { color: #34D399; background: rgba(52, 211, 153, 0.12); border-color: rgba(52, 211, 153, 0.32); }
+    .char-inline-tag.cat-prop { color: #FBBF24; background: rgba(251, 191, 36, 0.14); }
+    .char-inline-tag.cat-scene { color: #34D399; background: rgba(52, 211, 153, 0.14); }
+    .chip.chip-char.cat-role { color: #38BDF8; background: rgba(56, 189, 248, 0.12); border-color: rgba(56, 189, 248, 0.32); }
+    .chip.chip-char.cat-prop { color: #FBBF24; background: rgba(251, 191, 36, 0.12); border-color: rgba(251, 191, 36, 0.32); }
+    .chip.chip-char.cat-scene { color: #34D399; background: rgba(52, 211, 153, 0.12); border-color: rgba(52, 211, 153, 0.32); }
+    .chip.chip-char:hover { filter: brightness(1.15); }
+    .char-head-left { display: flex; align-items: center; gap: 6px; min-width: 0; flex: 1; }
+    .ref-prompt-box {
+      padding: 8px 10px;
+      border-radius: 7px;
+      background: var(--bg-panel);
+      border: 1px solid var(--line-strong);
+      font-size: 12px;
+      line-height: 1.5;
+      color: var(--ink);
+      max-height: 118px;
+      overflow-y: auto;
+      white-space: pre-wrap;
+      word-break: break-word;
+    }
+    .ref-prompt-box.is-empty { color: var(--ink-muted); border-style: dashed; font-style: italic; }
+    .ref-prompt-label { font-size: 11px; font-weight: 700; color: var(--amber); letter-spacing: 0.02em; }
+    .char-summary-details {
+      border-radius: 6px;
+      background: var(--bg-panel);
+      border: 1px solid var(--line);
+      overflow: hidden;
+    }
+    .char-summary-details summary {
+      padding: 6px 9px;
+      font-size: 11.5px;
+      font-weight: 600;
+      color: var(--ink-2);
+      cursor: pointer;
+      user-select: none;
+    }
+    .char-summary-details summary:hover { color: var(--ink); background: var(--bg-hover); }
+    .char-summary-body {
+      padding: 7px 9px 8px;
+      border-top: 1px solid var(--line);
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+    .char-foot .btn-primary { min-width: 158px; }
+
+    /* Mounted Refs in Shot List & Drawer */
+    .mount-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 3px;
+      padding: 1px 6px;
+      border-radius: 4px;
+      border: 1px solid transparent;
+      font-family: var(--font-mono);
+      font-size: 11px;
+      max-width: 240px;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+    }
+    .mounted-refs-box {
+      padding: 9px 10px;
+      border-radius: 8px;
+      background: var(--bg-well);
+      border: 1px solid var(--line-strong);
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+    .mounted-refs-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-size: 11.5px;
+      font-weight: 700;
+      color: var(--ink-2);
+    }
+    .mounted-ref-item {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      flex-wrap: wrap;
+      padding: 4px 6px;
+      border-radius: 6px;
+      background: var(--bg-panel);
+      border: 1px solid var(--line);
+      min-width: 0;
+    }
+    .mounted-ref-item .path-inline { flex: 1; min-width: 120px; }
+    .prompt-preview-head { flex-wrap: wrap; }
+    .prompt-actions-row { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; }
+    .insert-target-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 6px;
+      flex-wrap: wrap;
+      padding: 6px 8px;
+      border-radius: 7px;
+      background: var(--bg-panel);
+      border: 1px solid var(--line);
+    }
+    .insert-target-label { font-size: 11px; color: var(--ink-muted); font-weight: 600; }
+    .target-seg-btns { display: inline-flex; gap: 4px; }
+    .target-seg-btn {
+      height: 21px;
+      padding: 0 8px;
+      border-radius: 4px;
+      border: 1px solid var(--line-strong);
+      background: var(--bg-well);
+      color: var(--ink-2);
+      font-size: 11px;
+      font-weight: 600;
+    }
+    .target-seg-btn.is-active {
+      background: var(--amber-soft);
+      border-color: var(--amber);
+      color: var(--amber);
+    }
+    .asset-actions { display: flex; align-items: center; gap: 4px; flex-wrap: wrap; justify-content: flex-end; }
+    .asset-row-has-prompt { align-items: center; }
+
     /* Split-Screen Breakpoints (760px ~ 1360px) */
     @media (max-width: 1360px) {
       .char-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
@@ -1157,6 +1300,7 @@
       }
       .asset-path-cell { grid-column: 1 / 4; }
       .asset-used { grid-column: 4 / 5; text-align: right; }
+      .asset-actions { grid-column: 1 / -1; justify-content: flex-end; padding-top: 2px; border-top: 1px solid rgba(40, 47, 60, 0.55); }
     }
     @media (max-width: 900px) {
       .brand-title { display: none; }
@@ -1234,7 +1378,7 @@
     <div class="tabbar-wrap">
       <nav class="tabbar" role="tablist" aria-label="工作台模块">
         <button type="button" class="tab-btn is-active" role="tab" data-tab="overview" aria-selected="true">总控台</button>
-        <button type="button" class="tab-btn" role="tab" data-tab="characters" aria-selected="false">角色与设定卡 <span id="cnt-chars" class="tab-count">0</span></button>
+        <button type="button" class="tab-btn" role="tab" data-tab="characters" aria-selected="false">资产设定卡 <span id="cnt-chars" class="tab-count">0</span></button>
         <button type="button" class="tab-btn" role="tab" data-tab="shots" aria-selected="false">分镜工作台 <span id="cnt-shots" class="tab-count">0</span></button>
         <button type="button" class="tab-btn" role="tab" data-tab="music-assets" aria-selected="false">配乐与资产清单 <span id="cnt-assets" class="tab-count">0</span></button>
       </nav>
@@ -1244,7 +1388,7 @@
   <main class="workspace">
     <!-- Tab 1: 总控台 -->
     <section id="tab-overview" role="tabpanel"></section>
-    <!-- Tab 2: 角色与设定卡 -->
+    <!-- Tab 2: 资产设定卡 -->
     <section id="tab-characters" role="tabpanel" hidden></section>
     <!-- Tab 3: 分镜工作台 -->
     <section id="tab-shots" role="tabpanel" hidden></section>
@@ -1341,6 +1485,12 @@
         '已入剪辑': 'st-cut'
       };
       var ASSET_TYPES = ['角色参考图', '场景参考图', '首帧', '尾帧', '成片镜头', '配音与音效'];
+      var CARD_CATEGORIES = ['角色', '道具', '场景'];
+      var CARD_CAT_CLASS = {
+        '角色': 'cat-role',
+        '道具': 'cat-prop',
+        '场景': 'cat-scene'
+      };
       var ASSET_PREFIX = {
         '角色参考图': '02_refs/',
         '场景参考图': '02_refs/',
@@ -1384,11 +1534,13 @@
         '  },',
         '  "characters": [',
         '    {',
-        '      "tag": "@角色名",',
-        '      "appearance": "固定外貌关键词",',
-        '      "signature": "标志物",',
-        '      "outfit": "固定服装",',
-        '      "refPath": "02_refs/xxx_front.png",',
+        '      "tag": "@资产名（如 @小满 / @旧铜铃 / @梅雨老巷）",',
+        '      "category": "角色 或 道具 或 场景",',
+        '      "appearance": "外貌或核心外观关键词（用于设定核对摘要）",',
+        '      "signature": "标志物或辨识特征",',
+        '      "outfit": "固定服装或主要材质",',
+        '      "refPath": "02_refs/xxx_sheet.png",',
+        '      "refPrompt": "可直接用于 Nano Banana / Flow 生成多视角三视图或场景定妆图的完整专业提示词（包含多视角排版、纯色无偏色平光、锁定全局画风、无文字水印）",',
         '      "note": "备注"',
         '    }',
         '  ],',
@@ -1397,9 +1549,9 @@
         '      "id": "S01-01",',
         '      "model": "Veo 3.1 Lite 或 Omni 1.2 Flash",',
         '      "duration": 8,',
-        '      "subject": "@角色名（可引用 characters 中的 tag）",',
+        '      "subject": "直接引用 characters 里的 @标签（不要重复堆砌外貌词）",',
         '      "action": "动作描述（尽量避开手部特写/多人拥抱/文字/口型）",',
-        '      "scene": "场景描述",',
+        '      "scene": "直接引用 characters 里的 @场景标签 及必要局部补充（不要重复堆砌外貌词）",',
         '      "shotSize": "景别",',
         '      "cameraMove": "运镜",',
         '      "lighting": "光线",',
@@ -1426,6 +1578,7 @@
         '      "type": "角色参考图（可选：角色参考图/场景参考图/首帧/尾帧/成片镜头/配音与音效）",',
         '      "name": "资产名称",',
         '      "path": "02_refs/xxx.png",',
+        '      "refPrompt": "该资产的专用生图提示词（如首帧图/场景图，非图片类留空）",',
         '      "usedIn": "S01-01, S01-02",',
         '      "done": false',
         '    }',
@@ -1444,6 +1597,10 @@
       }
 
       function createSampleEpisode() {
+        var xiaomanRefPrompt = '写实电影感角色定妆三视图，同一画面横向并排展示正面全身、侧面全身、背面全身三个标准视角，外加右侧一幅正面头部近景特写。主体是一位22岁东亚年轻女性，清瘦柔和鹅蛋脸，齐肩微卷黑发，左耳佩戴一枚银色小月亮耳环，身穿米白粗针织开衫内搭深蓝亚麻长裙、脚穿深棕短靴，手持收拢的透明折叠雨伞。中性浅灰纯色无缝背景，均匀柔和无偏色平光，五官与服装比例在各视角严格一致，低饱和暖色调，35mm胶片质感，高清细节丰富，无文字，无标注，无水印。';
+        var bellRefPrompt = '写实电影感核心道具定妆多视角设定图，同一画面横向整齐排布正面、侧面、仰视底部与局部微距细节四个视角。主体是一枚掌心大小的做旧黄铜手摇铃，圆润古旧铃身表面带有细密铜绿氧化斑与细腻划痕，顶部木柄包浆温润，系着褪色深红编织流苏，铃口边缘透出极微弱的琥珀色暖光。纯色深暖灰无缝背景，均匀无偏色柔和布光，金属与织物纹理高度统一，35mm胶片质感，低饱和暖色调，无文字，无标注，无水印。';
+        var alleyRefPrompt = '写实电影感纯净场景空镜参考图，空无一人，无任何路人、车辆与现代发光招牌汉字。江南老城窄巷梅雨夜晚全景，湿润起伏的青石板路如镜面般倒映两侧木质屋檐下暖黄色纸灯笼的柔光，青砖黛瓦墙壁带着深色雨渍与苔藓，巷尾薄雾弥漫，一盏昏黄旧木门廊灯在远处微亮。平视略低机位，从左向右延伸的纵深构图，低饱和暖色调配青灰雨夜暗部，35mm胶片质感，高清细节丰富，无文字，无招牌字，无水印。';
+        var s01FirstPrompt = '写实电影感首帧画面，引用 @小满 与 @梅雨老巷：宽画幅全景，@小满 撑着透明雨伞位于画面左侧三分之一处，正准备沿湿润青石板路向右迈步，暖黄灯笼勾勒侧逆轮廓光，前景带细微雨丝虚化，低饱和暖色调，35mm胶片质感，高清细节丰富，无文字无水印。';
         return {
           id: 'ep_sample_01',
           createdAt: new Date().toISOString(),
@@ -1458,20 +1615,35 @@
             {
               _uid: uid('c'),
               tag: '@小满',
+              category: '角色',
               appearance: '22岁东亚年轻女性，清瘦柔和鹅蛋脸，齐肩微卷黑发，眼神安静专注',
               signature: '左耳佩戴一枚银色小月亮耳环',
               outfit: '米白粗针织开衫内搭深蓝亚麻长裙，透明折叠雨伞',
-              refPath: '02_refs/xiaoman_front.png',
+              refPath: '02_refs/xiaoman_sheet.png',
+              refPrompt: xiaomanRefPrompt,
               note: '主角核心设定，雨夜戏保持发丝微湿贴颊'
             },
             {
               _uid: uid('c'),
               tag: '@旧铜铃',
+              category: '道具',
               appearance: '掌心大小的做旧黄铜手摇铃，表面有细密铜绿与微弱琥珀色暖光',
               signature: '系着褪色深红编织流苏',
-              outfit: '',
+              outfit: '黄铜铃身 + 温润木柄 + 深红旧流苏',
               refPath: '02_refs/brass_bell_ref.png',
+              refPrompt: bellRefPrompt,
               note: '关键线索道具，近景保持暖光微闪不刺眼'
+            },
+            {
+              _uid: uid('c'),
+              tag: '@梅雨老巷',
+              category: '场景',
+              appearance: '江南老城窄巷雨夜空镜，青石板路湿润反光，青砖黛瓦带苔藓与薄雾',
+              signature: '木质屋檐下悬挂暖黄无字灯笼',
+              outfit: '青石板 + 旧木门廊 + 青灰雨雾环境',
+              refPath: '02_refs/alley_night_scene.png',
+              refPrompt: alleyRefPrompt,
+              note: 'S01 外景母场景，保持左→右巷道纵深透视'
             }
           ],
           shots: [
@@ -1481,8 +1653,8 @@
               model: 'Veo 3.1 Lite',
               duration: 8,
               subject: '@小满',
-              action: '撑着透明雨伞从画面左侧缓缓走入青石板雨巷，略微低头聆听前方动静，发丝被晚风轻拂',
-              scene: '老城窄巷梅雨夜晚，湿润石板路倒映暖黄灯笼与青蓝雾气',
+              action: '撑着透明雨伞从画面左侧缓缓走入巷道，略微低头聆听前方动静，发丝被晚风轻拂',
+              scene: '@梅雨老巷，青石板路倒映暖黄灯笼与青蓝雾气',
               shotSize: '全景转中景',
               cameraMove: '缓慢低角度向前推进',
               lighting: '暖色路灯勾勒侧逆轮廓光，暗部带青灰雨夜漫反射',
@@ -1499,7 +1671,7 @@
               duration: 4,
               subject: '@旧铜铃',
               action: '悬停在木质门楣下随细雨微风轻晃，边缘透出微弱琥珀色呼吸光晕，雨滴沿铃身滑落',
-              scene: '老旧木门屋檐下，背景虚化为雨夜光斑',
+              scene: '@梅雨老巷 屋檐门楣下，背景虚化为雨夜光斑',
               shotSize: '特写',
               cameraMove: '固定机位极轻推近',
               lighting: '屋檐暖光灯罩聚焦主体，背景冷蓝散景虚化',
@@ -1516,7 +1688,7 @@
               duration: 8,
               subject: '@小满',
               action: '站在半掩的旧书店木门外停顿片刻，收拢雨伞侧身轻轻推门进入，眼神略带好奇环顾室内',
-              scene: '昏黄温暖的复古旧书店入口，高耸木质书架在暖雾中隐约可见',
+              scene: '昏黄温暖的复古旧书店入口，门外连接 @梅雨老巷，高耸木质书架在暖雾中隐约可见',
               shotSize: '中近景',
               cameraMove: '从门内缓缓向后拉远跟随',
               lighting: '门内暖橙台灯光与门外冷蓝雨夜形成鲜明冷暖对比',
@@ -1531,7 +1703,7 @@
               id: 'S02-02',
               model: 'Omni 1.2 Flash',
               duration: 4,
-              subject: '@小满与柜台上的@旧铜铃',
+              subject: '@小满 与柜台上的 @旧铜铃',
               action: '小满手部特写轻触柜台铜铃，转身对着柜台轻声说话询问店主人',
               scene: '旧书店老木柜台旁，暖灯下悬浮微弱尘埃',
               shotSize: '中近景',
@@ -1564,11 +1736,12 @@
             ]
           },
           assets: [
-            { _uid: uid('a'), type: '角色参考图', name: '小满正面定妆参考', path: '02_refs/xiaoman_front.png', usedIn: 'S01-01, S02-01, S02-02', done: true },
-            { _uid: uid('a'), type: '角色参考图', name: '旧铜铃道具参考', path: '02_refs/brass_bell_ref.png', usedIn: 'S01-02, S02-02', done: true },
-            { _uid: uid('a'), type: '首帧', name: 'S01-01 雨巷入口首帧', path: '02_refs/s01_alley_first.png', usedIn: 'S01-01', done: true },
-            { _uid: uid('a'), type: '场景参考图', name: '旧书店门头与入口', path: '02_refs/s02_bookstore_entry.png', usedIn: 'S02-01', done: false },
-            { _uid: uid('a'), type: '配音与音效', name: '梅雨环境声与铜铃拟音', path: '06_assets/rain_and_bell_sfx.wav', usedIn: 'S01-01, S01-02', done: false }
+            { _uid: uid('a'), type: '角色参考图', name: '小满三视图定妆', path: '02_refs/xiaoman_sheet.png', refPrompt: xiaomanRefPrompt, usedIn: 'S01-01, S02-01, S02-02', done: true },
+            { _uid: uid('a'), type: '角色参考图', name: '旧铜铃多视角参考', path: '02_refs/brass_bell_ref.png', refPrompt: bellRefPrompt, usedIn: 'S01-02, S02-02', done: true },
+            { _uid: uid('a'), type: '场景参考图', name: '梅雨老巷纯净空镜', path: '02_refs/alley_night_scene.png', refPrompt: alleyRefPrompt, usedIn: 'S01-01, S01-02, S02-01', done: true },
+            { _uid: uid('a'), type: '首帧', name: 'S01-01 雨巷入口首帧', path: '02_refs/s01_alley_first.png', refPrompt: s01FirstPrompt, usedIn: 'S01-01', done: true },
+            { _uid: uid('a'), type: '场景参考图', name: '旧书店门头与入口', path: '02_refs/s02_bookstore_entry.png', refPrompt: '写实电影感旧书店木质门头夜景空镜，半掩玻璃木门透出昏黄暖橙台灯光，门外石阶湿润泛冷蓝雨夜反光，高耸木书架隐约可见，无文字无招牌字无水印，低饱和暖色调，35mm胶片质感。', usedIn: 'S02-01', done: false },
+            { _uid: uid('a'), type: '配音与音效', name: '梅雨环境声与铜铃拟音', path: '06_assets/rain_and_bell_sfx.wav', refPrompt: '', usedIn: 'S01-01, S01-02', done: false }
           ]
         };
       }
@@ -1583,13 +1756,16 @@
         if (!raw || typeof raw !== 'object') return null;
         var tag = normalizeTag(raw.tag);
         if (!tag) return null;
+        var cat = CARD_CATEGORIES.indexOf(raw.category) !== -1 ? raw.category : '角色';
         return {
           _uid: String(raw._uid || uid('c')),
           tag: tag.slice(0, 32),
+          category: cat,
           appearance: String(raw.appearance || '').trim(),
           signature: String(raw.signature || '').trim(),
           outfit: String(raw.outfit || '').trim(),
           refPath: String(raw.refPath || '').trim(),
+          refPrompt: String(raw.refPrompt || '').trim(),
           note: String(raw.note || '').trim()
         };
       }
@@ -1638,6 +1814,7 @@
           type: type,
           name: String(raw.name || '').trim() || '未命名资产',
           path: String(raw.path || '').trim(),
+          refPrompt: String(raw.refPrompt || '').trim(),
           usedIn: String(raw.usedIn || '').trim(),
           done: Boolean(raw.done)
         };
@@ -1680,7 +1857,11 @@
             cameraDirection: ep.episode.cameraDirection
           },
           characters: ep.characters.map(function (c) {
-            return { tag: c.tag, appearance: c.appearance, signature: c.signature, outfit: c.outfit, refPath: c.refPath, note: c.note };
+            return {
+              tag: c.tag, category: c.category || '角色',
+              appearance: c.appearance, signature: c.signature, outfit: c.outfit,
+              refPath: c.refPath, refPrompt: c.refPrompt || '', note: c.note
+            };
           }),
           shots: ep.shots.map(function (s) {
             return {
@@ -1698,7 +1879,7 @@
             })
           },
           assets: ep.assets.map(function (a) {
-            return { type: a.type, name: a.name, path: a.path, usedIn: a.usedIn, done: a.done };
+            return { type: a.type, name: a.name, path: a.path, refPrompt: a.refPrompt || '', usedIn: a.usedIn, done: a.done };
           })
         };
       }
@@ -1711,12 +1892,16 @@
           if (!parsed || !Array.isArray(parsed.episodes) || parsed.episodes.length === 0) return null;
           var eps = parsed.episodes.map(function (e) { return normalizeEpisode(e); });
           var activeId = eps.some(function (e) { return e.id === parsed.activeEpisodeId; }) ? parsed.activeEpisodeId : eps[0].id;
+          var hasV2Expand = parsed.settings && Number(parsed.settings.expandSchemaVersion) >= 2;
+          var autoExpand = hasV2Expand && typeof parsed.settings.autoExpandCharacters === 'boolean'
+            ? parsed.settings.autoExpandCharacters
+            : false;
           return {
             version: 1,
             activeEpisodeId: activeId,
             settings: {
-              autoExpandCharacters: parsed.settings && typeof parsed.settings.autoExpandCharacters === 'boolean'
-                ? parsed.settings.autoExpandCharacters : true
+              expandSchemaVersion: 2,
+              autoExpandCharacters: autoExpand
             },
             episodes: eps
           };
@@ -1735,17 +1920,19 @@
       var workspace = initial || {
         version: 1,
         activeEpisodeId: 'ep_sample_01',
-        settings: { autoExpandCharacters: true },
+        settings: { expandSchemaVersion: 2, autoExpandCharacters: false },
         episodes: [createSampleEpisode()]
       };
 
       var ui = {
         activeTab: 'overview',
+        charCategoryFilter: 'ALL',
         sceneFilter: 'ALL',
         statusFilter: 'ALL',
         shotSearch: '',
         assetFilter: 'ALL',
         selectedShotUid: null,
+        drawerInsertTarget: 'subject',
         parsedGeminiEpisode: null,
         toastTimer: null,
         confirmCb: null,
@@ -1793,22 +1980,66 @@
       function buildEightPartPrompt(shot, ep, autoExpand) {
         var subject = shot.subject || '';
         var action = shot.action || '';
+        var scene = shot.scene || '';
         if (autoExpand && ep.characters.length > 0) {
           var sorted = ep.characters.slice().sort(function (a, b) { return b.tag.length - a.tag.length; });
           var expanded = {};
           subject = expandTagsOnce(subject, sorted, expanded);
           action = expandTagsOnce(action, sorted, expanded);
+          scene = expandTagsOnce(scene, sorted, expanded);
         }
         return [
           subject,
           action,
-          shot.scene,
+          scene,
           shot.shotSize,
           shot.cameraMove,
           shot.lighting,
           ep.episode.style,
           ep.episode.quality
         ].map(function (p) { return String(p || '').trim(); }).filter(Boolean).join('，');
+      }
+
+      function buildMotionOnlyPrompt(shot) {
+        return [shot.action, shot.cameraMove, shot.lighting]
+          .map(function (p) { return String(p || '').trim(); })
+          .filter(Boolean)
+          .join('，');
+      }
+
+      function findShotMountedRefs(shot, ep) {
+        if (!shot || !ep || !ep.characters.length) return [];
+        var blob = [shot.subject, shot.scene].filter(Boolean).join(' ');
+        if (!blob) return [];
+        var byTag = {};
+        var tags = [];
+        ep.characters.forEach(function (c) {
+          if (c.tag && !byTag[c.tag]) {
+            byTag[c.tag] = c;
+            tags.push(c.tag);
+          }
+        });
+        if (!tags.length) return [];
+        tags.sort(function (a, b) { return b.length - a.length; });
+        var re = new RegExp(tags.map(escapeRegExp).join('|'), 'g');
+        var seen = {};
+        var result = [];
+        var m;
+        while ((m = re.exec(blob)) !== null) {
+          var hit = m[0];
+          if (!seen[hit] && byTag[hit]) {
+            seen[hit] = true;
+            result.push(byTag[hit]);
+          }
+        }
+        return result;
+      }
+
+      function pathBasename(path) {
+        var p = String(path || '').trim();
+        if (!p) return '';
+        var parts = p.split('/');
+        return parts[parts.length - 1] || p;
       }
 
       function detectPitfalls(shot) {
@@ -1823,20 +2054,28 @@
       function highlightCharTags(text, ep) {
         var safe = esc(text);
         if (!ep.characters.length) return safe;
-        var sorted = ep.characters.slice()
-          .map(function (c) { return esc(c.tag); })
-          .filter(Boolean)
-          .sort(function (a, b) { return b.length - a.length; });
+        var mapCat = {};
+        var sorted = [];
+        ep.characters.forEach(function (c) {
+          var key = esc(c.tag);
+          if (key && !mapCat[key]) {
+            mapCat[key] = CARD_CAT_CLASS[c.category] || 'cat-role';
+            sorted.push(key);
+          }
+        });
+        sorted.sort(function (a, b) { return b.length - a.length; });
         if (!sorted.length) return safe;
         var re = new RegExp(sorted.map(escapeRegExp).join('|'), 'g');
-        return safe.replace(re, function (m) { return '<span class="char-inline-tag">' + m + '</span>'; });
+        return safe.replace(re, function (m) {
+          return '<span class="char-inline-tag ' + (mapCat[m] || 'cat-role') + '">' + m + '</span>';
+        });
       }
 
       function countCharLinks(tag, ep) {
         if (!tag) return 0;
         var n = 0;
         ep.shots.forEach(function (s) {
-          if ((s.subject + ' ' + s.action).indexOf(tag) !== -1) n++;
+          if ((s.subject + ' ' + s.action + ' ' + s.scene).indexOf(tag) !== -1) n++;
         });
         return n;
       }
@@ -2014,6 +2253,7 @@
       /* ====== Exporters ====== */
       function exportMarkdown(ep) {
         var totalDur = ep.shots.reduce(function (s, x) { return s + (Number(x.duration) || 0); }, 0);
+        var autoExpand = Boolean(workspace.settings.autoExpandCharacters);
         var lines = [
           '# ' + ep.episode.title,
           '',
@@ -2025,29 +2265,42 @@
           '- 固定画质：' + (ep.episode.quality || '-'),
           '- 主视角方向：' + (ep.episode.cameraDirection || '-'),
           '',
-          '## 一、角色与设定卡',
+          '## 一、资产设定卡（角色 / 道具 / 场景）',
           ''
         ];
         if (ep.characters.length === 0) {
-          lines.push('（暂无角色卡）', '');
+          lines.push('（暂无资产设定卡）', '');
         } else {
           ep.characters.forEach(function (c) {
-            lines.push('### ' + c.tag);
-            lines.push('- 完整关键词：' + (charFullKeywords(c) || '-'));
+            lines.push('### [' + (c.category || '角色') + '] ' + c.tag);
             if (c.refPath) lines.push('- 参考图路径：`' + c.refPath + '`');
+            var summary = charFullKeywords(c);
+            if (summary) lines.push('- 设定核对摘要：' + summary);
             if (c.note) lines.push('- 备注：' + c.note);
+            if (c.refPrompt) {
+              lines.push('- 参考图生图提示词 (refPrompt)：');
+              lines.push('```text');
+              lines.push(c.refPrompt);
+              lines.push('```');
+            }
             lines.push('');
           });
         }
-        lines.push('## 二、分镜完整提示词（已展开 @角色词）', '');
+        lines.push('## 二、分镜提示词（' + (autoExpand ? '已展开 @ 为文字描述' : '保留 @引用原名 · 适配 Flow 直接 @ 参考图') + '）', '');
         ep.shots.forEach(function (s) {
           lines.push('### ' + s.id + ' · ' + s.model + ' · ' + fmtDur(s.duration) + ' [' + s.status + ' | 抽卡 ' + s.takes + '次]');
+          var refs = findShotMountedRefs(s, ep);
+          if (refs.length) {
+            lines.push('- 挂载参考图：' + refs.map(function (r) { return r.tag + (r.refPath ? ' (`' + r.refPath + '`)' : ' (待补路径)'); }).join('，'));
+          }
           if (s.firstFrameRef || s.lastFrameRef) {
             lines.push('- 首帧：' + (s.firstFrameRef || '-') + ' ｜ 尾帧：' + (s.lastFrameRef || '-'));
           }
           lines.push('```text');
-          lines.push(buildEightPartPrompt(s, ep, true));
+          lines.push(buildEightPartPrompt(s, ep, autoExpand));
           lines.push('```');
+          var motion = buildMotionOnlyPrompt(s);
+          if (motion) lines.push('- 纯动态词（动作+运镜+光线）：`' + motion + '`');
           if (s.note) lines.push('- 返工备注：' + s.note);
           lines.push('');
         });
@@ -2064,6 +2317,16 @@
         ep.assets.forEach(function (a) {
           lines.push('| ' + (a.done ? '✅' : '⬜') + ' | ' + a.type + ' | ' + a.name + ' | `' + (a.path || '-') + '` | ' + (a.usedIn || '-') + ' |');
         });
+        var promptAssets = ep.assets.filter(function (a) { return a.refPrompt; });
+        if (promptAssets.length) {
+          lines.push('', '### 资产专用生图提示词 (refPrompt)', '');
+          promptAssets.forEach(function (a) {
+            lines.push('#### [' + a.type + '] ' + a.name + (a.path ? ' (`' + a.path + '`)' : ''));
+            lines.push('```text');
+            lines.push(a.refPrompt);
+            lines.push('```', '');
+          });
+        }
         var name = safeFilename(ep.episode.title) + '_03_prompts.md';
         if (downloadFile(name, lines.join('\n'), 'text/markdown;charset=utf-8')) {
           showToast('已导出归档 Markdown：' + name);
@@ -2079,14 +2342,15 @@
       }
 
       function exportCsv(ep) {
-        var headers = ['镜号', '场次', '模型', '时长(s)', '主体', '动作', '场景', '景别', '运镜', '光线', '首帧参考', '尾帧参考', '状态', '抽卡次数', '完整提示词(展开@角色)', '返工备注'];
+        var autoExpand = Boolean(workspace.settings.autoExpandCharacters);
+        var headers = ['镜号', '场次', '模型', '时长(s)', '主体', '动作', '场景', '景别', '运镜', '光线', '首帧参考', '尾帧参考', '状态', '抽卡次数', '完整提示词', '返工备注'];
         var rows = [headers.map(csvCell).join(',')];
         ep.shots.forEach(function (s) {
           rows.push([
             s.id, getScenePrefix(s.id), s.model, s.duration,
             s.subject, s.action, s.scene, s.shotSize, s.cameraMove, s.lighting,
             s.firstFrameRef, s.lastFrameRef, s.status, s.takes,
-            buildEightPartPrompt(s, ep, true), s.note
+            buildEightPartPrompt(s, ep, autoExpand), s.note
           ].map(csvCell).join(','));
         });
         var content = '\uFEFF' + rows.join('\r\n');
@@ -2117,14 +2381,18 @@
           return { text: Object.keys(set).join(', '), changed: changed };
         }
 
-        function upsert(path, type, name, shotIds) {
+        function upsert(path, type, name, shotIds, refPrompt) {
           var p = String(path || '').trim();
           if (!p || /^上一镜/.test(p)) return;
+          var rp = String(refPrompt || '').trim();
           if (byPath[p]) {
+            var didChange = false;
             var res = mergeUsedIn(byPath[p].usedIn, shotIds);
-            if (res.changed) { byPath[p].usedIn = res.text; updated++; }
+            if (res.changed) { byPath[p].usedIn = res.text; didChange = true; }
+            if (rp && byPath[p].refPrompt !== rp) { byPath[p].refPrompt = rp; didChange = true; }
+            if (didChange) updated++;
           } else {
-            var rec = { _uid: uid('a'), type: type, name: name, path: p, usedIn: shotIds.join(', '), done: false };
+            var rec = { _uid: uid('a'), type: type, name: name, path: p, refPrompt: rp, usedIn: shotIds.join(', '), done: false };
             ep.assets.push(rec);
             byPath[p] = rec;
             added++;
@@ -2134,14 +2402,15 @@
         ep.characters.forEach(function (c) {
           if (!c.refPath) return;
           var used = ep.shots.filter(function (s) {
-            return (s.subject + ' ' + s.action).indexOf(c.tag) !== -1;
+            return (s.subject + ' ' + s.action + ' ' + s.scene).indexOf(c.tag) !== -1;
           }).map(function (s) { return s.id; });
-          upsert(c.refPath, '角色参考图', c.tag.replace(/^@/, '') + '参考图', used);
+          var assetType = c.category === '场景' ? '场景参考图' : '角色参考图';
+          upsert(c.refPath, assetType, c.tag.replace(/^@/, '') + '参考图', used, c.refPrompt || '');
         });
 
         ep.shots.forEach(function (s) {
-          if (s.firstFrameRef) upsert(s.firstFrameRef, '首帧', s.id + ' 首帧', [s.id]);
-          if (s.lastFrameRef) upsert(s.lastFrameRef, '尾帧', s.id + ' 尾帧', [s.id]);
+          if (s.firstFrameRef) upsert(s.firstFrameRef, '首帧', s.id + ' 首帧', [s.id], '');
+          if (s.lastFrameRef) upsert(s.lastFrameRef, '尾帧', s.id + ' 尾帧', [s.id], '');
         });
 
         if (added > 0 || updated > 0) {
@@ -2150,7 +2419,7 @@
           renderMusicAssets();
           showToast('同步完成：新增 ' + added + ' 项，更新 ' + updated + ' 项');
         } else {
-          showToast('资产清单已是最新，无新增路径');
+          showToast('资产清单已是最新，无新增路径或生图词变化');
         }
       }
 
@@ -2292,33 +2561,71 @@
           '</details>';
       }
 
-      /* ====== Tab 2: Characters ====== */
+      /* ====== Tab 2: Asset Setting Cards (Role / Prop / Scene) ====== */
       function renderCharacters() {
         var ep = activeEp();
         var root = document.getElementById('tab-characters');
-        var cardsHtml = ep.characters.length === 0
-          ? '<div class="empty-box" style="grid-column:1/-1"><p>暂无角色或核心道具卡。创建后即可在分镜主体中用 @引用名 自动展开。</p><button type="button" class="btn btn-primary" data-char-add="1">+ 新增角色/道具卡</button></div>'
-          : ep.characters.map(function (c) {
+        var counts = { '角色': 0, '道具': 0, '场景': 0 };
+        ep.characters.forEach(function (c) {
+          var k = CARD_CATEGORIES.indexOf(c.category) !== -1 ? c.category : '角色';
+          counts[k]++;
+        });
+        var filter = ui.charCategoryFilter || 'ALL';
+        var filtered = filter === 'ALL'
+          ? ep.characters
+          : ep.characters.filter(function (c) { return (c.category || '角色') === filter; });
+
+        var filterBar = '<button type="button" class="pill-btn' + (filter === 'ALL' ? ' is-active' : '') + '" data-char-filter="ALL">全部 (' + ep.characters.length + ')</button>' +
+          CARD_CATEGORIES.map(function (cat) {
+            return '<button type="button" class="pill-btn' + (filter === cat ? ' is-active' : '') + '" data-char-filter="' + esc(cat) + '">' + esc(cat) + ' (' + counts[cat] + ')</button>';
+          }).join('');
+
+        var cardsHtml = filtered.length === 0
+          ? '<div class="empty-box" style="grid-column:1/-1"><p>' +
+              (ep.characters.length === 0 ? '暂无资产设定卡。创建角色 / 道具 / 场景定妆卡后，即可在分镜中直接 @引用名 挂载参考图。' : '当前类型下暂无设定卡。') +
+            '</p><button type="button" class="btn btn-primary" data-char-add="1">+ 新增设定卡</button></div>'
+          : filtered.map(function (c) {
+            var cat = CARD_CATEGORIES.indexOf(c.category) !== -1 ? c.category : '角色';
+            var catCls = CARD_CAT_CLASS[cat] || 'cat-role';
             var links = countCharLinks(c.tag, ep);
+            var hasSummary = Boolean(c.appearance || c.signature || c.outfit || c.note);
+            var summaryHtml = hasSummary
+              ? '<details class="char-summary-details">' +
+                  '<summary>设定核对摘要（外貌 / 标志物 / 服装 / 备注）</summary>' +
+                  '<div class="char-summary-body">' +
+                    (c.appearance ? '<div class="char-meta-row"><span class="char-meta-key">外貌/特征</span>' + esc(c.appearance) + '</div>' : '') +
+                    (c.signature ? '<div class="char-meta-row"><span class="char-meta-key">标志物</span>' + esc(c.signature) + '</div>' : '') +
+                    (c.outfit ? '<div class="char-meta-row"><span class="char-meta-key">服装/材质</span>' + esc(c.outfit) + '</div>' : '') +
+                    (c.note ? '<div class="char-meta-row"><span class="char-meta-key">备注</span>' + esc(c.note) + '</div>' : '') +
+                  '</div>' +
+                '</details>'
+              : '';
             return (
               '<article class="char-card">' +
                 '<div class="char-head">' +
-                  '<span class="tag-chip">' + esc(c.tag) + '</span>' +
+                  '<div class="char-head-left">' +
+                    '<span class="cat-badge ' + catCls + '">' + esc(cat) + '</span>' +
+                    '<span class="tag-chip ' + catCls + '" title="' + esc(c.tag) + '">' + esc(c.tag) + '</span>' +
+                  '</div>' +
                   '<span class="char-link-badge mono">联动 ' + links + ' 镜</span>' +
                 '</div>' +
-                '<div class="char-meta-row"><span class="char-meta-key">外貌</span>' + esc(c.appearance || '—') + '</div>' +
-                '<div class="char-meta-row"><span class="char-meta-key">标志物</span>' + esc(c.signature || '—') + '</div>' +
-                '<div class="char-meta-row"><span class="char-meta-key">服装</span>' + esc(c.outfit || '—') + '</div>' +
                 '<div class="char-meta-row" style="display:flex;align-items:center;gap:5px;flex-wrap:wrap">' +
-                  '<span class="char-meta-key">参考图</span>' +
+                  '<span class="char-meta-key">参考图路径</span>' +
                   (c.refPath
                     ? '<span class="path-inline" title="' + esc(c.refPath) + '">' + esc(c.refPath) + '</span>' +
                       '<button type="button" class="btn btn-ghost btn-sm btn-icon" data-copy-text="' + esc(c.refPath) + '" title="复制路径" aria-label="复制参考图路径">⧉</button>'
-                    : '<span style="color:var(--ink-muted)">未填写</span>') +
+                    : '<span style="color:var(--ink-muted)">未填写路径</span>') +
                 '</div>' +
-                (c.note ? '<div class="char-meta-row"><span class="char-meta-key">备注</span>' + esc(c.note) + '</div>' : '') +
+                '<div style="display:flex;flex-direction:column;gap:4px">' +
+                  '<span class="ref-prompt-label">参考图生图提示词 (refPrompt)</span>' +
+                  '<div class="ref-prompt-box' + (c.refPrompt ? '' : ' is-empty') + '">' +
+                    esc(c.refPrompt || '尚未填写参考图生图提示词，点击「编辑」补充三视图 / 道具定妆 / 空镜提示词') +
+                  '</div>' +
+                '</div>' +
+                summaryHtml +
                 '<div class="char-foot">' +
-                  '<button type="button" class="btn btn-primary btn-sm" data-char-copy="' + esc(c._uid) + '">一键复制完整角色关键词</button>' +
+                  '<button type="button" class="btn btn-primary btn-sm" data-char-copy-refprompt="' + esc(c._uid) + '">一键复制参考图提示词</button>' +
+                  '<button type="button" class="btn btn-secondary btn-sm" data-char-copy-tag="' + esc(c._uid) + '">复制 @引用名</button>' +
                   '<button type="button" class="btn btn-secondary btn-sm" data-char-edit="' + esc(c._uid) + '">编辑</button>' +
                   '<button type="button" class="btn btn-danger-ghost btn-sm" data-char-del="' + esc(c._uid) + '">删除</button>' +
                 '</div>' +
@@ -2329,9 +2636,10 @@
         root.innerHTML =
           '<div class="panel">' +
             '<div class="panel-head">' +
-              '<div><h2 class="panel-title">角色与设定卡（@引用自动联动）</h2><div class="panel-sub">分镜「主体」中填写 @引用名 后，复制完整提示词时会自动替换为外貌 + 标志物 + 服装</div></div>' +
-              '<button type="button" class="btn btn-primary" data-char-add="1">+ 新增角色/道具卡</button>' +
+              '<div><h2 class="panel-title">资产设定卡（角色 / 道具 / 场景）</h2><div class="panel-sub">先用生图提示词出三视图 / 道具定妆图 / 纯净场景空镜，再在分镜中直接 @引用名 挂载对应参考图</div></div>' +
+              '<button type="button" class="btn btn-primary" data-char-add="1">+ 新增设定卡</button>' +
             '</div>' +
+            '<div class="filter-group" style="margin-bottom:12px">' + filterBar + '</div>' +
             '<div class="char-grid">' + cardsHtml + '</div>' +
           '</div>';
       }
@@ -2339,40 +2647,49 @@
       function openCharacterModal(charUid) {
         var ep = activeEp();
         var existing = charUid ? ep.characters.find(function (c) { return c._uid === charUid; }) : null;
-        var v = existing || { tag: '@', appearance: '', signature: '', outfit: '', refPath: '02_refs/', note: '' };
+        var defaultCat = ui.charCategoryFilter !== 'ALL' ? ui.charCategoryFilter : '角色';
+        var v = existing || { tag: '@', category: defaultCat, appearance: '', signature: '', outfit: '', refPath: '02_refs/', refPrompt: '', note: '' };
         var html =
           '<div class="field-grid">' +
-            '<div class="field"><label class="field-label" for="cf-tag">引用名（自动补 @）*</label><input id="cf-tag" class="input mono" value="' + esc(v.tag) + '" placeholder="@小满" required /></div>' +
-            '<div class="field"><label class="field-label" for="cf-ref">参考图路径</label><input id="cf-ref" class="input mono" value="' + esc(v.refPath) + '" placeholder="02_refs/xiaoman_front.png" /></div>' +
-            '<div class="field field-span-2"><label class="field-label" for="cf-app">固定外貌关键词（每镜原样复用）</label><textarea id="cf-app" class="textarea" rows="2" placeholder="年龄、脸型、发型、眼神等">' + esc(v.appearance) + '</textarea></div>' +
-            '<div class="field"><label class="field-label" for="cf-sig">标志物</label><input id="cf-sig" class="input" value="' + esc(v.signature) + '" placeholder="如：银色小月亮耳环" /></div>' +
-            '<div class="field"><label class="field-label" for="cf-out">固定服装</label><input id="cf-out" class="input" value="' + esc(v.outfit) + '" placeholder="如：米白针织开衫+深蓝长裙" /></div>' +
-            '<div class="field field-span-2"><label class="field-label" for="cf-note">备注</label><input id="cf-note" class="input" value="' + esc(v.note) + '" placeholder="一致性注意事项或表情限制" /></div>' +
+            '<div class="field"><label class="field-label" for="cf-tag">引用名（自动补 @）*</label><input id="cf-tag" class="input mono" value="' + esc(v.tag) + '" placeholder="@阿澈 / @破蓝伞 / @雨巷夜景" required /></div>' +
+            '<div class="field"><label class="field-label" for="cf-cat">类型</label><select id="cf-cat" class="select">' +
+              CARD_CATEGORIES.map(function (cat) { return '<option value="' + esc(cat) + '"' + ((v.category || '角色') === cat ? ' selected' : '') + '>' + esc(cat) + '</option>'; }).join('') +
+            '</select></div>' +
+            '<div class="field field-span-2"><label class="field-label" for="cf-ref">参考图路径</label><input id="cf-ref" class="input mono" value="' + esc(v.refPath) + '" placeholder="02_refs/xiaoman_sheet.png" /></div>' +
+            '<div class="field field-span-2"><label class="field-label" for="cf-refprompt">参考图生图提示词 (refPrompt)</label><textarea id="cf-refprompt" class="textarea" rows="4" placeholder="粘贴可直接发给 Nano Banana / Flow 的多视角三视图、道具定妆图或纯净场景空镜提示词（建议含多视角排版、纯色无偏色平光、锁定画风、无文字水印）">' + esc(v.refPrompt || '') + '</textarea></div>' +
+            '<div class="field-span-2 section-divider" style="margin-top:2px">设定核对摘要（选填，用于人工核对一致性）</div>' +
+            '<div class="field field-span-2"><label class="field-label" for="cf-app">外貌 / 核心外观关键词</label><textarea id="cf-app" class="textarea" rows="2" placeholder="年龄、脸型、发型、道具结构或空间格局等">' + esc(v.appearance) + '</textarea></div>' +
+            '<div class="field"><label class="field-label" for="cf-sig">标志物 / 辨识特征</label><input id="cf-sig" class="input" value="' + esc(v.signature) + '" placeholder="如：银色小月亮耳环" /></div>' +
+            '<div class="field"><label class="field-label" for="cf-out">固定服装 / 主要材质</label><input id="cf-out" class="input" value="' + esc(v.outfit) + '" placeholder="如：米白针织开衫+深蓝长裙" /></div>' +
+            '<div class="field field-span-2"><label class="field-label" for="cf-note">备注</label><input id="cf-note" class="input" value="' + esc(v.note) + '" placeholder="一致性注意事项或光影提示" /></div>' +
           '</div>' +
           '<p id="cf-err" class="field-err" hidden></p>';
 
-        openFormModal(existing ? '编辑角色 / 设定卡' : '新增角色 / 设定卡', html, existing ? '保存修改' : '添加卡片', function () {
+        openFormModal(existing ? '编辑资产设定卡' : '新增资产设定卡', html, existing ? '保存修改' : '添加卡片', function () {
           var tag = normalizeTag(document.getElementById('cf-tag').value);
           var err = document.getElementById('cf-err');
           if (!tag || tag === '@') { err.textContent = '请填写引用名（例如 @小满）'; err.hidden = false; return false; }
           var dup = ep.characters.some(function (c) { return c.tag === tag && (!existing || c._uid !== existing._uid); });
           if (dup) { err.textContent = '已存在相同的引用名 ' + tag; err.hidden = false; return false; }
+          var catVal = document.getElementById('cf-cat').value;
           var obj = {
             _uid: existing ? existing._uid : uid('c'),
             tag: tag,
+            category: CARD_CATEGORIES.indexOf(catVal) !== -1 ? catVal : '角色',
             appearance: document.getElementById('cf-app').value.trim(),
             signature: document.getElementById('cf-sig').value.trim(),
             outfit: document.getElementById('cf-out').value.trim(),
             refPath: document.getElementById('cf-ref').value.trim(),
+            refPrompt: document.getElementById('cf-refprompt').value.trim(),
             note: document.getElementById('cf-note').value.trim()
           };
           if (existing) {
             var idx = ep.characters.indexOf(existing);
             ep.characters[idx] = obj;
-            showToast('已更新角色卡 ' + tag);
+            showToast('已更新设定卡 ' + tag);
           } else {
             ep.characters.push(obj);
-            showToast('已新增角色卡 ' + tag);
+            showToast('已新增设定卡 ' + tag);
           }
           saveWorkspace(); renderHeader(); renderCharacters();
           return true;
@@ -2443,6 +2760,13 @@
               : '';
 
             var frameHtml = '';
+            var mountedRefs = findShotMountedRefs(s, ep);
+            mountedRefs.forEach(function (ref) {
+              var catCls = CARD_CAT_CLASS[ref.category] || 'cat-role';
+              var base = pathBasename(ref.refPath);
+              var tip = '挂载参考图：' + ref.tag + (ref.refPath ? ' → ' + ref.refPath : '（待补路径）');
+              frameHtml += '<span class="mount-badge ' + catCls + '" title="' + esc(tip) + '">📎 ' + esc(ref.tag) + (base ? ' · ' + esc(base) : '') + '</span>';
+            });
             if (s.firstFrameRef) {
               var isChain = /^上一镜/.test(s.firstFrameRef);
               frameHtml += '<span class="frame-badge' + (isChain ? ' is-chain' : '') + '" title="首帧：' + esc(s.firstFrameRef) + '">首: ' + esc(s.firstFrameRef) + '</span>';
@@ -2476,7 +2800,7 @@
                   '</div>' +
                 '</div>' +
                 '<div class="shot-row-bottom">' +
-                  '<div class="shot-summary-text">' + highlightCharTags(s.subject || '（未填主体）', ep) + ' · ' + esc(s.action || '点击展开编辑动作与八段式细节…') + '</div>' +
+                  '<div class="shot-summary-text">' + highlightCharTags(s.subject || '（未填主体）', ep) + ' · ' + esc(s.action || '点击展开编辑动作与八段式细节…') + (s.scene && s.scene.indexOf('@') !== -1 ? ' <span style="color:var(--ink-muted)">[' + highlightCharTags(s.scene, ep) + ']</span>' : '') + '</div>' +
                   (frameHtml ? '<div class="frame-badges">' + frameHtml + '</div>' : '') +
                 '</div>' +
               '</div>'
@@ -2490,7 +2814,7 @@
               '<input id="shot-search-input" class="toolbar-search" type="search" value="' + esc(ui.shotSearch) + '" placeholder="搜索镜号/动作/场景…" aria-label="搜索分镜" />' +
             '</div>' +
             '<div class="filter-group">' +
-              '<label class="toggle-label"><input type="checkbox" id="toggle-expand-chars"' + (workspace.settings.autoExpandCharacters ? ' checked' : '') + ' /> 复制时自动展开 @角色词</label>' +
+              '<label class="toggle-label"><input type="checkbox" id="toggle-expand-chars"' + (workspace.settings.autoExpandCharacters ? ' checked' : '') + ' /> 展开 @ 为文字描述（Flow 直接 @ 参考图时请保持关闭）</label>' +
               '<button type="button" id="btn-add-shot" class="btn btn-primary btn-sm">+ 新增分镜</button>' +
             '</div>' +
           '</div>' +
@@ -2561,12 +2885,36 @@
         });
       }
 
+      function renderMountedRefsHtml(shot, ep) {
+        var refs = findShotMountedRefs(shot, ep);
+        var head = '<div class="mounted-refs-head"><span>本镜需挂载参考图 (' + refs.length + ')</span><span style="font-weight:400;color:var(--ink-muted)">自动扫描主体与场景中的 @</span></div>';
+        if (!refs.length) {
+          return head + '<div style="font-size:11.5px;color:var(--ink-muted)">尚未引用已建好的 @设定卡，可在下方点击色标快捷插入。</div>';
+        }
+        return head + refs.map(function (c) {
+          var cat = CARD_CATEGORIES.indexOf(c.category) !== -1 ? c.category : '角色';
+          var catCls = CARD_CAT_CLASS[cat] || 'cat-role';
+          return (
+            '<div class="mounted-ref-item">' +
+              '<span class="cat-badge ' + catCls + '">' + esc(cat) + '</span>' +
+              '<span class="tag-chip ' + catCls + '" style="font-size:11.5px;padding:1px 6px">' + esc(c.tag) + '</span>' +
+              (c.refPath
+                ? '<span class="path-inline" title="' + esc(c.refPath) + '">' + esc(c.refPath) + '</span>' +
+                  '<button type="button" class="btn btn-ghost btn-sm btn-icon" data-copy-text="' + esc(c.refPath) + '" title="复制文件路径" aria-label="复制参考图路径">⧉</button>'
+                : '<span style="font-size:11.5px;color:var(--ink-muted);flex:1">待补参考图路径</span>') +
+            '</div>'
+          );
+        }).join('');
+      }
+
       function updateDrawerLiveAreas() {
         var ep = activeEp();
         var shot = ep.shots.find(function (s) { return s._uid === ui.selectedShotUid; });
         if (!shot) return;
         var previewEl = document.getElementById('drawer-prompt-preview');
         if (previewEl) previewEl.textContent = buildEightPartPrompt(shot, ep, workspace.settings.autoExpandCharacters);
+        var refsBox = document.getElementById('drawer-mounted-refs');
+        if (refsBox) refsBox.innerHTML = renderMountedRefsHtml(shot, ep);
         var idBadge = document.getElementById('drawer-shot-id-badge');
         if (idBadge) idBadge.textContent = shot.id;
         var pitBox = document.getElementById('drawer-pitfall-box');
@@ -2589,9 +2937,12 @@
         var shot = ep.shots[idx];
         var prevShot = idx > 0 ? ep.shots[idx - 1] : null;
         var pitfalls = detectPitfalls(shot);
+        var insertTarget = ui.drawerInsertTarget === 'scene' ? 'scene' : 'subject';
 
-        var charChips = ep.characters.map(function (c) {
-          return '<button type="button" class="chip chip-char" data-insert-tag="' + esc(c.tag) + '">+ ' + esc(c.tag) + '</button>';
+        var refChips = ep.characters.map(function (c) {
+          var cat = CARD_CATEGORIES.indexOf(c.category) !== -1 ? c.category : '角色';
+          var catCls = CARD_CAT_CLASS[cat] || 'cat-role';
+          return '<button type="button" class="chip chip-char ' + catCls + '" data-insert-tag="' + esc(c.tag) + '" title="类型：' + esc(cat) + (c.refPath ? ' · ' + esc(c.refPath) : '') + '">' + esc(cat) + ' · ' + esc(c.tag) + '</button>';
         }).join('');
 
         var drawer = document.getElementById('shot-drawer');
@@ -2611,11 +2962,16 @@
           '<div class="drawer-body">' +
             '<div class="prompt-preview-box">' +
               '<div class="prompt-preview-head">' +
-                '<span>八段式最终提示词（' + (workspace.settings.autoExpandCharacters ? '已展开 @角色词' : '保留 @引用原名') + '）</span>' +
-                '<button type="button" class="btn btn-primary btn-sm" id="btn-drawer-copy-prompt">一键复制完整提示词</button>' +
+                '<span>八段式提示词（' + (workspace.settings.autoExpandCharacters ? '已展开 @ 为文字' : '保留 @引用 · Flow 直接挂图') + '）</span>' +
               '</div>' +
               '<div id="drawer-prompt-preview" class="prompt-preview-text">' + esc(buildEightPartPrompt(shot, ep, workspace.settings.autoExpandCharacters)) + '</div>' +
+              '<div class="prompt-actions-row">' +
+                '<button type="button" class="btn btn-primary btn-sm" id="btn-drawer-copy-prompt">一键复制完整提示词</button>' +
+                '<button type="button" class="btn btn-secondary btn-sm" id="btn-drawer-copy-motion">仅复制动态（动作+运镜+光线）</button>' +
+              '</div>' +
             '</div>' +
+
+            '<div id="drawer-mounted-refs" class="mounted-refs-box">' + renderMountedRefsHtml(shot, ep) + '</div>' +
 
             '<div id="drawer-pitfall-box" class="drawer-pitfall-alert"' + (pitfalls.length ? '' : ' hidden') + '>' +
               (pitfalls.length ? '<strong>⚠ 防废片提醒：</strong>' + pitfalls.map(function (h) { return esc(h.label + '（' + h.tip + '）'); }).join('；') : '') +
@@ -2641,13 +2997,22 @@
             '</div>' +
 
             '<div class="section-divider">八段式可变字段（前 6 段）</div>' +
+            (refChips
+              ? '<div class="insert-target-bar">' +
+                  '<span class="insert-target-label">快捷插入 @引用名：</span>' +
+                  '<div class="target-seg-btns">' +
+                    '<button type="button" class="target-seg-btn' + (insertTarget === 'subject' ? ' is-active' : '') + '" data-insert-target="subject">插入到主体</button>' +
+                    '<button type="button" class="target-seg-btn' + (insertTarget === 'scene' ? ' is-active' : '') + '" data-insert-target="scene">插入到场景</button>' +
+                  '</div>' +
+                  '<div class="chip-row" style="width:100%">' + refChips + '</div>' +
+                '</div>'
+              : '') +
             '<div class="field">' +
-              '<label class="field-label" for="dr-subject">1. 主体</label>' +
-              '<input id="dr-subject" class="input" data-dr-field="subject" value="' + esc(shot.subject) + '" placeholder="例如：@小满" />' +
-              (charChips ? '<div class="chip-row">' + charChips + '</div>' : '') +
+              '<label class="field-label" for="dr-subject">1. 主体（直接 @ 引用设定卡）</label>' +
+              '<input id="dr-subject" class="input" data-dr-field="subject" value="' + esc(shot.subject) + '" placeholder="例如：@小满 与 @旧铜铃" />' +
             '</div>' +
             '<div class="field"><label class="field-label" for="dr-action">2. 动作</label><textarea id="dr-action" class="textarea" rows="2" data-dr-field="action" placeholder="描述具体连贯且低崩坏率的动作">' + esc(shot.action) + '</textarea></div>' +
-            '<div class="field"><label class="field-label" for="dr-scene">3. 场景</label><input id="dr-scene" class="input" data-dr-field="scene" value="' + esc(shot.scene) + '" placeholder="环境、时段、空气感" /></div>' +
+            '<div class="field"><label class="field-label" for="dr-scene">3. 场景（可 @ 场景设定卡）</label><input id="dr-scene" class="input" data-dr-field="scene" value="' + esc(shot.scene) + '" placeholder="例如：@梅雨老巷，青石板湿润反光" /></div>' +
             '<div class="field-grid">' +
               '<div class="field"><label class="field-label" for="dr-size">4. 景别</label><input id="dr-size" class="input" data-dr-field="shotSize" value="' + esc(shot.shotSize) + '" placeholder="如：中近景" />' +
                 '<div class="chip-row">' + SHOT_SIZES.map(function (z) { return '<button type="button" class="chip" data-fill-field="shotSize" data-fill-val="' + esc(z) + '">' + esc(z) + '</button>'; }).join('') + '</div></div>' +
@@ -2726,7 +3091,7 @@
           }).join('');
 
         var assetsHtml = filteredAssets.length === 0
-          ? '<div class="empty-box"><p>该分类下暂无资产，可点击「从角色卡与分镜自动同步资产」或手动新增。</p></div>'
+          ? '<div class="empty-box"><p>该分类下暂无资产，可点击「从设定卡与分镜同步资产」或手动新增。</p></div>'
           : filteredAssets.map(function (a) {
             return (
               '<div class="asset-row' + (a.done ? ' is-done' : '') + '">' +
@@ -2738,7 +3103,8 @@
                   (a.path ? '<button type="button" class="btn btn-ghost btn-sm btn-icon" data-copy-text="' + esc(a.path) + '" title="复制路径" aria-label="复制资产路径">⧉</button>' : '') +
                 '</div>' +
                 '<span class="asset-used" title="' + esc(a.usedIn) + '">' + esc(a.usedIn || '—') + '</span>' +
-                '<div style="display:flex;gap:3px">' +
+                '<div class="asset-actions">' +
+                  (a.refPrompt ? '<button type="button" class="btn btn-primary btn-sm" data-asset-copy-prompt="' + esc(a._uid) + '" title="' + esc(a.refPrompt) + '">复制生图词</button>' : '') +
                   '<button type="button" class="btn btn-secondary btn-sm" data-asset-edit="' + esc(a._uid) + '">编辑</button>' +
                   '<button type="button" class="btn btn-danger-ghost btn-sm" data-asset-del="' + esc(a._uid) + '">删除</button>' +
                 '</div>' +
@@ -2763,7 +3129,7 @@
             '<div class="panel-head">' +
               '<div><h2 class="panel-title">项目资产清单</h2><div class="panel-sub">6 类标准归档：角色参考图 / 场景参考图 / 首帧 / 尾帧 / 成片镜头 / 配音与音效</div></div>' +
               '<div style="display:flex;gap:7px;flex-wrap:wrap">' +
-                '<button type="button" class="btn btn-secondary btn-sm" id="btn-sync-assets">从角色卡与分镜自动同步资产</button>' +
+                '<button type="button" class="btn btn-secondary btn-sm" id="btn-sync-assets">从设定卡与分镜同步资产</button>' +
                 '<button type="button" class="btn btn-primary btn-sm" data-asset-add="1">+ 新增资产</button>' +
               '</div>' +
             '</div>' +
@@ -2802,7 +3168,7 @@
       function openAssetModal(assetUid) {
         var ep = activeEp();
         var existing = assetUid ? ep.assets.find(function (a) { return a._uid === assetUid; }) : null;
-        var v = existing || { type: ui.assetFilter !== 'ALL' ? ui.assetFilter : '角色参考图', name: '', path: '', usedIn: '', done: false };
+        var v = existing || { type: ui.assetFilter !== 'ALL' ? ui.assetFilter : '角色参考图', name: '', path: '', refPrompt: '', usedIn: '', done: false };
         if (!v.path) v.path = ASSET_PREFIX[v.type] || '02_refs/';
         var html =
           '<div class="field-grid">' +
@@ -2811,6 +3177,7 @@
             '</select></div>' +
             '<div class="field"><label class="field-label" for="af-name">名称 *</label><input id="af-name" class="input" value="' + esc(v.name) + '" placeholder="如：小满正面参考" /></div>' +
             '<div class="field field-span-2"><label class="field-label" for="af-path">文件路径（默认带规范目录前缀）</label><input id="af-path" class="input mono" value="' + esc(v.path) + '" placeholder="02_refs/xxx.png" /></div>' +
+            '<div class="field field-span-2"><label class="field-label" for="af-refprompt">生图提示词 (refPrompt，选填)</label><textarea id="af-refprompt" class="textarea" rows="3" placeholder="例如首帧生图提示词、场景空镜提示词；非图片类可留空">' + esc(v.refPrompt || '') + '</textarea></div>' +
             '<div class="field field-span-2"><label class="field-label" for="af-used">用在哪几镜</label><input id="af-used" class="input mono" value="' + esc(v.usedIn) + '" placeholder="S01-01, S01-02" /></div>' +
             '<div class="field field-span-2"><label class="toggle-label"><input type="checkbox" id="af-done"' + (v.done ? ' checked' : '') + ' /> 已就绪 / 已归档</label></div>' +
           '</div>' +
@@ -2824,6 +3191,7 @@
             type: document.getElementById('af-type').value,
             name: name,
             path: document.getElementById('af-path').value.trim(),
+            refPrompt: document.getElementById('af-refprompt').value.trim(),
             usedIn: document.getElementById('af-used').value.trim(),
             done: document.getElementById('af-done').checked
           };
@@ -2847,7 +3215,7 @@
 
       document.getElementById('episode-select').addEventListener('change', function () {
         workspace.activeEpisodeId = this.value;
-        ui.sceneFilter = 'ALL'; ui.statusFilter = 'ALL'; ui.shotSearch = ''; ui.assetFilter = 'ALL';
+        ui.charCategoryFilter = 'ALL'; ui.sceneFilter = 'ALL'; ui.statusFilter = 'ALL'; ui.shotSearch = ''; ui.assetFilter = 'ALL';
         closeDrawer();
         saveWorkspace();
         renderAll();
@@ -2875,7 +3243,7 @@
           });
           workspace.episodes.push(newEp);
           workspace.activeEpisodeId = newEp.id;
-          ui.sceneFilter = 'ALL'; ui.statusFilter = 'ALL'; ui.shotSearch = '';
+          ui.charCategoryFilter = 'ALL'; ui.sceneFilter = 'ALL'; ui.statusFilter = 'ALL'; ui.shotSearch = '';
           closeDrawer(); saveWorkspace(); renderAll();
           showToast('已创建剧集：' + t);
           return true;
@@ -2961,8 +3329,12 @@
             if (parsed && Array.isArray(parsed.episodes) && parsed.episodes.length > 0) {
               workspace.episodes = parsed.episodes.map(function (e) { return normalizeEpisode(e); });
               workspace.activeEpisodeId = workspace.episodes[0].id;
-              if (parsed.settings && typeof parsed.settings.autoExpandCharacters === 'boolean') {
+              if (parsed.settings && Number(parsed.settings.expandSchemaVersion) >= 2 && typeof parsed.settings.autoExpandCharacters === 'boolean') {
+                workspace.settings.expandSchemaVersion = 2;
                 workspace.settings.autoExpandCharacters = parsed.settings.autoExpandCharacters;
+              } else {
+                workspace.settings.expandSchemaVersion = 2;
+                workspace.settings.autoExpandCharacters = false;
               }
               closeDrawer(); saveWorkspace(); renderAll();
               showToast('已恢复备份，共 ' + workspace.episodes.length + ' 个剧集');
@@ -3028,7 +3400,7 @@
           var ep = normalizeEpisode(obj, uid('ep'));
           ui.parsedGeminiEpisode = ep;
           st.className = 'parse-status is-ok';
-          st.textContent = '识别成功：「' + ep.episode.title + '」｜ 角色 ' + ep.characters.length + ' 张 · 分镜 ' + ep.shots.length + ' 个 · 配乐 ' + ep.music.cues.length + ' 段 · 资产 ' + ep.assets.length + ' 项';
+          st.textContent = '识别成功：「' + ep.episode.title + '」｜ 设定卡 ' + ep.characters.length + ' 张 · 分镜 ' + ep.shots.length + ' 个 · 配乐 ' + ep.music.cues.length + ' 段 · 资产 ' + ep.assets.length + ' 项';
           submit.disabled = false;
         } catch (err) {
           ui.parsedGeminiEpisode = null;
@@ -3050,7 +3422,7 @@
           workspace.episodes.push(imported);
           workspace.activeEpisodeId = imported.id;
         }
-        ui.sceneFilter = 'ALL'; ui.statusFilter = 'ALL'; ui.shotSearch = ''; ui.assetFilter = 'ALL';
+        ui.charCategoryFilter = 'ALL'; ui.sceneFilter = 'ALL'; ui.statusFilter = 'ALL'; ui.shotSearch = ''; ui.assetFilter = 'ALL';
         closeDrawer();
         document.getElementById('gemini-modal-backdrop').hidden = true;
         saveWorkspace();
@@ -3098,18 +3470,28 @@
 
       /* Tab 2 Delegation */
       document.getElementById('tab-characters').addEventListener('click', function (e) {
+        var fBtn = e.target.closest('[data-char-filter]');
+        if (fBtn) { ui.charCategoryFilter = fBtn.getAttribute('data-char-filter'); renderCharacters(); return; }
         if (e.target.closest('[data-char-add]')) { openCharacterModal(null); return; }
         var copyPath = e.target.closest('[data-copy-text]');
         if (copyPath) {
           copyText(copyPath.getAttribute('data-copy-text')).then(function () { showToast('已复制路径'); });
           return;
         }
-        var copyKw = e.target.closest('[data-char-copy]');
-        if (copyKw) {
-          var c = activeEp().characters.find(function (x) { return x._uid === copyKw.getAttribute('data-char-copy'); });
-          if (c) {
-            var kw = charFullKeywords(c);
-            copyText(kw).then(function () { flashButtonCopied(copyKw, '已复制关键词'); showToast('已复制 ' + c.tag + ' 完整关键词'); });
+        var copyRp = e.target.closest('[data-char-copy-refprompt]');
+        if (copyRp) {
+          var crp = activeEp().characters.find(function (x) { return x._uid === copyRp.getAttribute('data-char-copy-refprompt'); });
+          if (crp) {
+            if (!crp.refPrompt) { showToast('该设定卡尚未填写参考图提示词，请先编辑补充', true); return; }
+            copyText(crp.refPrompt).then(function () { flashButtonCopied(copyRp, '已复制生图词'); showToast('已复制 ' + crp.tag + ' 参考图提示词'); });
+          }
+          return;
+        }
+        var copyTag = e.target.closest('[data-char-copy-tag]');
+        if (copyTag) {
+          var ct = activeEp().characters.find(function (x) { return x._uid === copyTag.getAttribute('data-char-copy-tag'); });
+          if (ct) {
+            copyText(ct.tag).then(function () { flashButtonCopied(copyTag, '已复制'); showToast('已复制 ' + ct.tag); });
           }
           return;
         }
@@ -3120,7 +3502,7 @@
           var ep = activeEp();
           var target = ep.characters.find(function (x) { return x._uid === delBtn.getAttribute('data-char-del'); });
           if (!target) return;
-          openConfirm('删除角色卡', '确定删除「' + target.tag + '」吗？分镜中的 @引用文字不会被删除，仅不再自动展开。', '确认删除', true, function () {
+          openConfirm('删除设定卡', '确定删除「' + target.tag + '」吗？分镜中的 @引用文字不会被删除，仅不再自动关联参考图。', '确认删除', true, function () {
             ep.characters = ep.characters.filter(function (x) { return x._uid !== target._uid; });
             saveWorkspace(); renderHeader(); renderCharacters(); showToast('已删除 ' + target.tag);
           });
@@ -3167,10 +3549,11 @@
       document.getElementById('tab-shots').addEventListener('change', function (e) {
         if (e.target.id === 'shot-status-filter') { ui.statusFilter = e.target.value; renderShotsTab(); return; }
         if (e.target.id === 'toggle-expand-chars') {
+          workspace.settings.expandSchemaVersion = 2;
           workspace.settings.autoExpandCharacters = e.target.checked;
           saveWorkspace();
           if (ui.selectedShotUid) renderDrawer();
-          showToast(e.target.checked ? '复制时将自动展开 @角色词' : '复制时将保留 @角色原名');
+          showToast(e.target.checked ? '已开启：复制时将 @ 展开为文字描述' : '已关闭：保留原始 @引用名（适配 Flow 直接 @ 参考图）');
           return;
         }
         var modelUid = e.target.getAttribute('data-shot-model');
@@ -3218,6 +3601,14 @@
 
       /* Drawer Events */
       document.getElementById('shot-drawer-backdrop').addEventListener('click', closeDrawer);
+      document.getElementById('shot-drawer').addEventListener('focusin', function (e) {
+        if (e.target.id === 'dr-subject' || e.target.id === 'dr-scene') {
+          ui.drawerInsertTarget = e.target.id === 'dr-scene' ? 'scene' : 'subject';
+          document.querySelectorAll('#shot-drawer [data-insert-target]').forEach(function (btn) {
+            btn.classList.toggle('is-active', btn.getAttribute('data-insert-target') === ui.drawerInsertTarget);
+          });
+        }
+      });
       document.getElementById('shot-drawer').addEventListener('input', function (e) {
         var field = e.target.getAttribute('data-dr-field');
         if (!field) return;
@@ -3246,6 +3637,19 @@
       document.getElementById('shot-drawer').addEventListener('click', function (e) {
         if (e.target.closest('#btn-close-drawer') || e.target.closest('#btn-drawer-done')) { closeDrawer(); return; }
         if (e.target.closest('#btn-jump-overview')) { closeDrawer(); switchTab('overview'); return; }
+        var copyPath = e.target.closest('[data-copy-text]');
+        if (copyPath) {
+          copyText(copyPath.getAttribute('data-copy-text')).then(function () { showToast('已复制参考图路径'); });
+          return;
+        }
+        var targetBtn = e.target.closest('[data-insert-target]');
+        if (targetBtn) {
+          ui.drawerInsertTarget = targetBtn.getAttribute('data-insert-target') === 'scene' ? 'scene' : 'subject';
+          document.querySelectorAll('#shot-drawer [data-insert-target]').forEach(function (btn) {
+            btn.classList.toggle('is-active', btn.getAttribute('data-insert-target') === ui.drawerInsertTarget);
+          });
+          return;
+        }
         var ep = activeEp();
         var idx = ep.shots.findIndex(function (x) { return x._uid === ui.selectedShotUid; });
         if (idx === -1) return;
@@ -3255,6 +3659,13 @@
           var btn = e.target.closest('button');
           var text = buildEightPartPrompt(shot, ep, workspace.settings.autoExpandCharacters);
           copyText(text).then(function () { flashButtonCopied(btn, '已复制'); showToast('已复制 ' + shot.id + ' 完整提示词'); });
+          return;
+        }
+        if (e.target.closest('#btn-drawer-copy-motion')) {
+          var mBtn = e.target.closest('button');
+          var motion = buildMotionOnlyPrompt(shot);
+          if (!motion) { showToast('请先填写动作、运镜或光线', true); return; }
+          copyText(motion).then(function () { flashButtonCopied(mBtn, '已复制动态'); showToast('已复制 ' + shot.id + ' 动态词'); });
           return;
         }
         var navBtn = e.target.closest('[data-drawer-nav]');
@@ -3286,10 +3697,14 @@
         var insTag = e.target.closest('[data-insert-tag]');
         if (insTag) {
           var tag = insTag.getAttribute('data-insert-tag');
-          var cur = String(shot.subject || '').trim();
+          var dest = ui.drawerInsertTarget === 'scene' ? 'scene' : 'subject';
+          var cur = String(shot[dest] || '').trim();
           if (cur.indexOf(tag) === -1) {
-            shot.subject = cur ? cur + '，' + tag : tag;
+            shot[dest] = cur ? cur + '，' + tag : tag;
             saveWorkspace(); renderShotsTab(); renderDrawer();
+            showToast('已插入 ' + tag + ' 到' + (dest === 'scene' ? '场景' : '主体'));
+          } else {
+            showToast((dest === 'scene' ? '场景' : '主体') + '中已包含 ' + tag);
           }
           return;
         }
@@ -3364,6 +3779,14 @@
             ep.music.cues = ep.music.cues.filter(function (x) { return x._uid !== targetCue._uid; });
             saveWorkspace(); renderHeader(); renderMusicAssets(); showToast('已删除配乐段落');
           });
+          return;
+        }
+        var aCopy = e.target.closest('[data-asset-copy-prompt]');
+        if (aCopy) {
+          var asset = activeEp().assets.find(function (x) { return x._uid === aCopy.getAttribute('data-asset-copy-prompt'); });
+          if (asset && asset.refPrompt) {
+            copyText(asset.refPrompt).then(function () { flashButtonCopied(aCopy, '已复制'); showToast('已复制「' + asset.name + '」生图提示词'); });
+          }
           return;
         }
         var aEdit = e.target.closest('[data-asset-edit]');
