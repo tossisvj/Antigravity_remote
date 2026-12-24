@@ -892,6 +892,10 @@
       font-weight: 700;
       color: var(--amber);
     }
+    .prompt-preview-hint {
+      font-size: 11.5px;
+      color: var(--ink-2);
+    }
     .prompt-preview-text {
       font-size: 12.5px;
       line-height: 1.55;
@@ -1754,10 +1758,15 @@
       ];
       var SHOT_SIZES = ['全景', '中景', '中近景', '近景', '特写', '过肩'];
       var CAMERA_MOVES = ['固定机位', '缓慢推进', '缓慢拉远', '平移跟拍', '轻微手持', '环绕推近'];
+      var IN_FRAME_TEXT_RE = /信纸文字|招牌字|屏幕字|文字|字幕|标语/;
       var PITFALL_RULES = [
         { label: '手部特写', re: /手部特写|手指|握手|五指|写字特写/, tip: '易多指畸形：改为手部中景虚化、侧影或用道具空镜替代' },
         { label: '多人互动', re: /多人|拥抱|群像|打斗|扭打|三人以上/, tip: '易肢体融合：拆成单人正反打镜头，或拉远成剪影/背影' },
-        { label: '画面内文字', re: /文字|招牌字|字幕|标语|信纸文字|屏幕字/, tip: '易乱码鬼画符：提示词去掉具体汉字，后期剪辑叠加字幕/贴图' },
+        {
+          label: '画面内文字', re: IN_FRAME_TEXT_RE,
+          ignore: new RegExp('(?:无|没有|不(?:含|带|显示|出现|要(?:有|显示|出现)?)|避免(?:出现|显示)?)\\s*(?:任何\\s*)?(?:' + IN_FRAME_TEXT_RE.source + ')', 'g'),
+          tip: '易乱码鬼画符：提示词去掉具体汉字，后期剪辑叠加字幕/贴图'
+        },
         { label: '快速连续动作', re: /快速连续|狂奔|翻滚|高速打斗|连环/, tip: '易拖影崩脸：拆成 2 个 4s 短镜头，或改升格慢动作' },
         { label: '说话口型', re: /口型|说话|对白|台词|张嘴/, tip: '易音画不同步：改侧脸/背影/过肩镜头，配合画外音配音' }
       ];
@@ -2321,6 +2330,12 @@
           .join('，');
       }
 
+      function buildDrawerVideoPrompt(shot, ep) {
+        return inferFrameStrategy(shot) === '仅参考图直出'
+          ? buildEightPartPrompt(shot, ep, workspace.settings.autoExpandCharacters)
+          : buildMotionOnlyPrompt(shot);
+      }
+
       function findShotMountedRefs(shot, ep) {
         if (!shot || !ep || !ep.characters.length) return [];
         var blob = [shot.subject, shot.scene].filter(Boolean).join(' ');
@@ -2357,12 +2372,13 @@
       }
 
       function detectPitfalls(shot) {
-        var blob = [shot.subject, shot.action, shot.scene, shot.shotSize, shot.cameraMove].join(' ');
-        var hits = [];
-        PITFALL_RULES.forEach(function (rule) {
-          if (rule.re.test(blob)) hits.push(rule);
+        var fields = [shot.subject, shot.action, shot.scene, shot.shotSize, shot.cameraMove];
+        return PITFALL_RULES.filter(function (rule) {
+          return fields.some(function (field) {
+            var text = String(field || '');
+            return rule.re.test(rule.ignore ? text.replace(rule.ignore, ' ') : text);
+          });
         });
-        return hits;
       }
 
       function highlightCharTags(text, ep) {
@@ -3302,7 +3318,7 @@
         var shot = ep.shots.find(function (s) { return s._uid === ui.selectedShotUid; });
         if (!shot) return;
         var previewEl = document.getElementById('drawer-prompt-preview');
-        if (previewEl) previewEl.textContent = buildEightPartPrompt(shot, ep, workspace.settings.autoExpandCharacters);
+        if (previewEl) previewEl.textContent = buildDrawerVideoPrompt(shot, ep);
         var refsBox = document.getElementById('drawer-mounted-refs');
         if (refsBox) refsBox.innerHTML = renderMountedRefsHtml(shot, ep);
         var idBadge = document.getElementById('drawer-shot-id-badge');
@@ -3335,6 +3351,8 @@
         var fs = inferFrameStrategy(shot);
         var needFirst = (fs === '首帧生图' || fs === '首尾帧锁定');
         var needLast = (fs === '首尾帧锁定');
+        var motionOnly = fs !== '仅参考图直出';
+        var flowFrameHint = needLast ? '挂首帧和尾帧' : needFirst ? '挂单张首帧图' : '将上一镜尾帧作为首帧';
 
         var refChips = ep.characters.map(function (c) {
           var cat = normalizeCardCategory(c.category);
@@ -3500,12 +3518,16 @@
               '</div>' +
               '<div class="prompt-preview-box">' +
                 '<div class="prompt-preview-head">' +
-                  '<span>最终视频提示词预览（' + (workspace.settings.autoExpandCharacters ? '已展开 @ 为文字' : '保留 @引用 · Flow 直接挂图') + '）</span>' +
+                  '<span>最终视频提示词预览' + (motionOnly ? '' : (workspace.settings.autoExpandCharacters ? '（已展开 @ 为文字）' : '（保留 @引用 · Flow 直接挂图）')) + '</span>' +
                 '</div>' +
-                '<div id="drawer-prompt-preview" class="prompt-preview-text">' + esc(buildEightPartPrompt(shot, ep, workspace.settings.autoExpandCharacters)) + '</div>' +
+                (motionOnly ? '<div class="prompt-preview-hint">图生视频模式：在 Flow ' + flowFrameHint + '，粘贴下方动态词</div>' : '') +
+                '<div id="drawer-prompt-preview" class="prompt-preview-text">' + esc(buildDrawerVideoPrompt(shot, ep)) + '</div>' +
                 '<div class="prompt-actions-row">' +
-                  '<button type="button" class="btn btn-primary btn-sm" id="btn-drawer-copy-prompt">一键复制完整提示词</button>' +
-                  '<button type="button" class="btn btn-secondary btn-sm" id="btn-drawer-copy-motion">仅复制动态（动作+运镜+光线）</button>' +
+                  (motionOnly
+                    ? '<button type="button" class="btn btn-primary btn-sm" id="btn-drawer-copy-motion">一键复制视频提示词（仅动态）</button>' +
+                      '<button type="button" class="btn btn-ghost btn-sm" id="btn-drawer-copy-prompt">一键复制完整提示词</button>'
+                    : '<button type="button" class="btn btn-primary btn-sm" id="btn-drawer-copy-prompt">一键复制完整提示词</button>' +
+                      '<button type="button" class="btn btn-ghost btn-sm" id="btn-drawer-copy-motion">仅复制动态（动作+运镜+光线）</button>') +
                 '</div>' +
               '</div>' +
             '</section>' +
